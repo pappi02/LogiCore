@@ -109,12 +109,6 @@ export const Services: React.FC = () => {
 
   const capabilities = ['React & TypeScript', 'React Native', 'Node.js & APIs', 'AWS & Azure', 'CI/CD & IaC', 'Design Systems', 'Analytics & Experimentation', 'QA Automation'];
 
-  const stats = [
-    { value: '10+', label: 'Years of Experience' },
-    { value: '30+', label: 'Projects Launched' },
-    { value: '4.9 / 5', label: 'Average client satisfaction' },
-  ];
-
   return (
     <div className={styles.page}>
       <Section padding="xl" background="gradient">
@@ -126,20 +120,12 @@ export const Services: React.FC = () => {
               From discovery to scale, LogiCore Technologies delivers cloud-native platforms, mobile products,
               and experience-led interfaces that keep your roadmap moving.
             </p>
-            <div className={styles.stats}>
-              {stats.map((item) => (
-                <div key={item.label} className={styles.statCard}>
-                  <div className={styles.statValue}>{item.value}</div>
-                  <p>{item.label}</p>
-                </div>
-              ))}
-            </div>
           </div>
           <Card padding="lg" shadow="lg">
             <div className={styles.ctaCard}>
               <Icon name="rocket" size="xl" color="var(--color-blue)" />
-              <h3>Need a delivery pod?</h3>
-              <p>Spin up a dedicated LogiCore squad with engineering, design, and QA in under two weeks.</p>
+              <h3>Have a project in mind?</h3>
+              <p>Message us on WhatsApp with what you need and get a clear scope and quote.</p>
             </div>
           </Card>
         </div>

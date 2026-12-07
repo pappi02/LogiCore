@@ -63,10 +63,10 @@ export const Home: React.FC = () => {
   ];
 
   const features = [
-    '10+ Years Industry Experience',
-    'Trusted by 50+ Clients',
+    'Hands-on Full-Stack Engineering',
+    'M-Pesa & WhatsApp Integrations',
     'Modern Tech Stack',
-    '24/7 Support',
+    'Responsive WhatsApp Support',
     'Scalable Solutions',
     'Cost-Effective Services',
   ];

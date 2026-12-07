@@ -32,15 +32,15 @@ export const WhyUs: React.FC = () => {
     'Design systems for consistency across products',
     'Accessibility and performance baked into definition of done',
     'Playbooks for secure coding and data protection',
-    'Roadmap advisory from staff-level technologists',
-    'Nearshore and onshore teams to fit collaboration styles',
+    'Direct access to the engineer building your product',
+    'M-Pesa, SMS and WhatsApp integrations for the Kenyan market',
     'Lean documentation and enablement for handoff',
   ];
 
   const proofPoints = [
     { label: 'Launch cadence', value: 'Bi-weekly increments' },
-    { label: 'Uptime targets', value: '99.9% SLA planning' },
-    { label: 'Engagement model', value: 'Pods or augmentation' },
+    { label: 'Reliability', value: 'Monitoring and backups set up' },
+    { label: 'Engagement model', value: 'Fixed-price projects or monthly support' },
   ];
 
   return (
