@@ -115,8 +115,8 @@ export const UniStay: React.FC = () => {
 
       {/* Problem */}
       <Section padding="xl">
-        <div className={b.split}>
-          <Photo photo={PHOTOS.dorm} width={720} ratio="5 / 4" />
+        <div className={`${b.split} ${b.splitMediaFirst}`}>
+          <Photo photo={PHOTOS.dorm} width={560} ratio="4 / 3" />
           <div>
             <SectionHeader
               eyebrow="The problem"
@@ -180,7 +180,7 @@ export const UniStay: React.FC = () => {
             </ol>
           </div>
           <div className={styles.flowVisual}>
-            <Photo photo={PHOTOS.phonePay} width={720} ratio="4 / 5" />
+            <Photo photo={PHOTOS.phonePay} width={560} ratio="4 / 3" />
             <div className={styles.smsCard}>
               <span className={styles.smsFrom}>SMS · Your hostel</span>
               <p>

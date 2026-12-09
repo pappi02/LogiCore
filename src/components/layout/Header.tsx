@@ -45,7 +45,7 @@ export const Header: React.FC = () => {
     <header className={`${styles.header} ${solid ? styles.solid : ''} ${open ? styles.opened : ''}`}>
       <div className={`container ${styles.bar}`}>
         <Link to="/" className={styles.brand} aria-label="LogiCore Technologies home">
-          <img src={logoMark} alt="" className={styles.mark} width={36} height={36} />
+          <img src={logoMark} alt="" className={styles.mark} width={26} height={26} />
           <span className={styles.wordmark}>
             LogiCore <span>Technologies</span>
           </span>
@@ -76,7 +76,7 @@ export const Header: React.FC = () => {
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
@@ -92,7 +92,7 @@ export const Header: React.FC = () => {
               className={({ isActive }) => `${styles.drawerLink} ${isActive ? styles.active : ''}`}
             >
               {item.label}
-              <ArrowRight size={18} />
+              <ArrowRight size={16} />
             </NavLink>
           ))}
           <div className={styles.drawerCta}>

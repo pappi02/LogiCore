@@ -5,15 +5,15 @@
   align-items: start;
 }
 
-.aside { display: grid; gap: 24px; }
+.aside { display: grid; gap: 18px; }
 
-.channels { display: grid; gap: 12px; }
+.channels { display: grid; gap: 8px; }
 
 .channel {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
+  gap: 12px;
+  padding: 12px 14px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--slate-200);
   background: var(--white);
@@ -24,17 +24,16 @@
 .channel:hover {
   color: var(--ink);
   border-color: var(--slate-300);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
+  background: var(--slate-50);
 }
 
 .channelIcon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   color: var(--brand-500);
   background: rgba(37, 99, 235, 0.08);
 }
@@ -42,64 +41,65 @@
 .whatsapp .channelIcon { color: var(--white); background: var(--whatsapp); }
 
 .channelBody { display: grid; flex: 1; min-width: 0; }
-.channelBody strong { font-family: var(--font-display); font-weight: 600; }
-.channelBody span { font-size: 0.9rem; color: var(--slate-500); overflow-wrap: anywhere; }
+.channelBody strong { font-weight: 500; font-size: 0.875rem; }
+.channelBody span { font-size: 0.8125rem; color: var(--slate-500); overflow-wrap: anywhere; }
+.channelIcon svg { width: 16px; height: 16px; }
 
 .channelArrow { color: var(--slate-400); flex-shrink: 0; }
 
-.meta { display: grid; gap: 8px; color: var(--slate-600); font-size: 0.9375rem; }
+.meta { display: grid; gap: 6px; color: var(--slate-600); font-size: 0.8438rem; }
 .meta p { display: flex; align-items: center; gap: 10px; }
 .meta svg { color: var(--brand-500); }
 
 .pilotBox {
   display: grid;
-  gap: 8px;
+  gap: 6px;
   justify-items: start;
-  padding: 22px;
+  padding: 16px;
   border-radius: var(--radius-lg);
   background: var(--slate-50);
   border: 1px solid var(--slate-200);
 }
 
-.pilotBox strong { font-family: var(--font-display); }
-.pilotBox p { color: var(--slate-600); font-size: 0.9375rem; margin-bottom: 6px; }
+.pilotBox strong { font-size: 0.875rem; font-weight: 600; }
+.pilotBox p { color: var(--slate-600); font-size: 0.8438rem; margin-bottom: 6px; }
 
 /* Form */
 .form {
   display: grid;
-  gap: 20px;
-  padding: clamp(24px, 4vw, 40px);
+  gap: 16px;
+  padding: clamp(18px, 3vw, 28px);
   border-radius: var(--radius-xl);
   background: var(--white);
   border: 1px solid var(--slate-200);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
-.formTitle { font-size: 1.5rem; }
+.formTitle { font-size: 1.125rem; }
 
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-.field { display: grid; gap: 8px; }
+.field { display: grid; gap: 6px; }
 
 .field > span,
 .topics legend {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--ink-2);
 }
 
 .field input,
 .field textarea {
   width: 100%;
-  padding: 12px 14px;
+  padding: 8px 10px;
   border-radius: var(--radius-md);
   border: 1px solid var(--slate-300);
   background: var(--white);
-  font-size: 0.9875rem;
+  font-size: 0.875rem;
   transition: border-color var(--transition-default), box-shadow var(--transition-default);
 }
 
-.field textarea { resize: vertical; min-height: 140px; }
+.field textarea { resize: vertical; min-height: 110px; }
 
 .field input:focus,
 .field textarea:focus {
@@ -113,15 +113,15 @@
 
 .topics { border: none; display: grid; gap: 10px; }
 
-.topicList { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.topicList { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 
 .topic {
   display: inline-flex;
   align-items: center;
-  padding: 8px 14px;
-  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--slate-300);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--slate-600);
   cursor: pointer;
   transition: all var(--transition-default);

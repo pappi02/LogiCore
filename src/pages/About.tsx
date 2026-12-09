@@ -70,7 +70,7 @@ export const About: React.FC = () => (
             </div>
           </div>
         </div>
-        <Photo photo={PHOTOS.nairobi} width={720} ratio="4 / 5" />
+        <Photo photo={PHOTOS.nairobi} width={560} ratio="4 / 3" />
       </div>
     </Section>
 

@@ -106,7 +106,7 @@ export const Contact: React.FC = () => {
 
   const channels = [
     {
-      icon: <WhatsAppIcon size={20} />,
+      icon: <WhatsAppIcon size={16} />,
       title: 'WhatsApp',
       text: 'Fastest reply. Send a message any time.',
       href: whatsappLink(GENERAL_MESSAGE),
@@ -114,7 +114,7 @@ export const Contact: React.FC = () => {
       tone: styles.whatsapp,
     },
     {
-      icon: <Phone size={20} />,
+      icon: <Phone size={16} />,
       title: 'Phone',
       text: CONTACT.phoneDisplay,
       href: CONTACT.phoneHref,
@@ -122,7 +122,7 @@ export const Contact: React.FC = () => {
       tone: '',
     },
     {
-      icon: <Mail size={20} />,
+      icon: <Mail size={16} />,
       title: 'Email',
       text: COMPANY_EMAIL,
       href: `mailto:${COMPANY_EMAIL}`,
@@ -155,7 +155,7 @@ export const Contact: React.FC = () => {
                     <strong>{c.title}</strong>
                     <span>{c.text}</span>
                   </span>
-                  <ArrowUpRight size={18} className={styles.channelArrow} aria-label={c.label} />
+                  <ArrowUpRight size={16} className={styles.channelArrow} aria-label={c.label} />
                 </a>
               ))}
             </div>
