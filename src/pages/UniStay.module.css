@@ -79,6 +79,49 @@
 }
 
 /* Pricing */
+.toggleWrap {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: -16px 0 40px;
+}
+
+.toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+}
+
+.toggleBtn {
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--slate-600);
+  transition: background-color var(--transition-default), color var(--transition-default), box-shadow var(--transition-default);
+}
+
+.toggleActive {
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.toggleBtn { display: inline-flex; align-items: center; gap: 8px; }
+
+.save {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--success);
+  background: rgba(22, 163, 74, 0.1);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.toggleNote { font-size: 0.875rem; color: var(--slate-500); }
+
 .pricing {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
