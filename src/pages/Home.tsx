@@ -172,7 +172,7 @@ export const Home: React.FC = () => {
                 <CheckCircle2 size={18} /> Payments matched to tenants automatically
               </li>
               <li>
-                <CheckCircle2 size={18} /> From KES 3,500 a month, free during the January pilot
+                <CheckCircle2 size={18} /> From KES 2,500 a month or per semester, free during the January pilot
               </li>
             </ul>
             <div className={styles.inlineActions}>

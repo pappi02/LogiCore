@@ -43,35 +43,31 @@ export const unistayFeatures: Feature[] = [
   },
 ];
 
+export type BillingCycle = 'month' | 'semester';
+
+/** A semester is billed as 4 months, with a discount to encourage longer subscriptions. */
+export const MONTHS_PER_SEMESTER = 4;
+export const SEMESTER_DISCOUNT = 0.1;
+
+const kes = (n: number) => `KES ${n.toLocaleString('en-KE')}`;
+
 export const unistayPlans = [
-  {
-    name: 'Small hostel',
-    price: 'KES 3,500',
-    period: 'per month',
-    beds: 'Up to 60 beds',
-    highlight: false,
-  },
-  {
-    name: 'Growing hostel',
-    price: 'KES 7,500',
-    period: 'per month',
-    beds: '61 to 200 beds',
-    highlight: true,
-  },
-  {
-    name: 'Large hostel',
-    price: 'KES 40',
-    period: 'per bed, per month',
-    beds: 'Over 200 beds',
-    highlight: false,
-  },
+  { name: 'Small hostel', beds: '30 to 60 beds', monthly: 2500, perBed: false, highlight: false },
+  { name: 'Growing hostel', beds: '61 to 150 beds', monthly: 5500, perBed: false, highlight: true },
+  { name: 'Large hostel', beds: 'Over 150 beds', monthly: 50, perBed: true, highlight: false },
 ];
+
+export const planPrice = (plan: (typeof unistayPlans)[number], cycle: BillingCycle) => {
+  const amount = cycle === 'month' ? plan.monthly : Math.round(plan.monthly * MONTHS_PER_SEMESTER * (1 - SEMESTER_DISCOUNT));
+  const unit = cycle === 'month' ? 'month' : 'semester';
+  return { price: kes(amount), period: plan.perBed ? `per bed, per ${unit}` : `per ${unit}` };
+};
 
 export const planIncludes = [
   'Rooms, beds and tenants',
   'M-Pesa on your paybill or till',
   'SMS reminders and receipts',
-  'Semester and monthly billing',
+  'Bill tenants per semester or per month',
   'MRI tax report',
   'WhatsApp support',
 ];

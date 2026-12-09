@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   BellRing,
@@ -7,7 +7,7 @@ import {
   ClipboardList,
   Phone,
   ReceiptText,
-  Smartphone,
+  Smartphone
 } from 'lucide-react';
 import { Button } from '../components/atoms/Button';
 import { WhatsAppIcon } from '../components/atoms/WhatsAppIcon';
@@ -18,6 +18,7 @@ import { Photo } from '../components/ui/Photo';
 import { UniStayMock } from '../components/ui/UniStayMock';
 import { Faq } from '../components/ui/Faq';
 import { CONTACT, PHOTOS } from '../data/site';
+import type { BillingCycle } from '../data/unistay';
 import {
   UNISTAY_PILOT_MESSAGE,
   UNISTAY_SETUP_FEE,
@@ -26,7 +27,10 @@ import {
   unistayFaqs,
   unistayFeatures,
   unistayPlans,
-  whatsappLink,
+  planPrice,
+  MONTHS_PER_SEMESTER,
+  SEMESTER_DISCOUNT,
+  whatsappLink
 } from '../data/unistay';
 import unistayLogo from '../assets/unistay/unistay-logo-horizontal-light.svg';
 import b from '../styles/blocks.module.css';
@@ -36,40 +40,50 @@ const pains = [
   'Cross-checking M-Pesa messages against a notebook to see who has paid',
   'Calling students one by one about balances every month',
   'Not knowing exactly which beds are free when a parent calls',
-  'Rebuilding rental income figures by hand for KRA',
+  'Rebuilding rental income figures by hand for KRA'
 ];
 
 const flow = [
   {
     icon: Smartphone,
     title: 'Student pays your paybill',
-    text: 'Tenants pay rent with M-Pesa to your own paybill or till, using their room as the account number.',
+    text: 'Tenants pay rent with M-Pesa to your own paybill or till, using their room as the account number.'
   },
   {
     icon: ReceiptText,
     title: 'UniStay matches the payment',
-    text: 'The confirmation is matched to the right bed and the balance updates. The tenant gets an SMS receipt.',
+    text: 'The confirmation is matched to the right bed and the balance updates. The tenant gets an SMS receipt.'
   },
   {
     icon: BellRing,
     title: 'Reminders go out on time',
-    text: 'Anyone with a balance gets a polite SMS before and after the due date. No phone calls needed.',
+    text: 'Anyone with a balance gets a polite SMS before and after the due date. No phone calls needed.'
   },
   {
     icon: ClipboardList,
     title: 'Reports are ready',
-    text: 'Occupancy, arrears and your monthly rental income summary are one click away.',
-  },
+    text: 'Occupancy, arrears and your monthly rental income summary are one click away.'
+  }
 ];
 
 const setup = [
-  { title: 'Short call or visit', text: 'We look at how you run the hostel today: rooms, rent cycle, paybill and who collects.' },
-  { title: 'We set it up for you', text: 'We load your rooms, beds and current tenants and connect M-Pesa to your paybill or till.' },
-  { title: 'Run the semester', text: 'Tenants pay as usual, balances update themselves and reminders go out by SMS.' },
+  {
+    title: 'Short call or visit',
+    text: 'We look at how you run the hostel today: rooms, rent cycle, paybill and who collects.'
+  },
+  {
+    title: 'We set it up for you',
+    text: 'We load your rooms, beds and current tenants and connect M-Pesa to your paybill or till.'
+  },
+  {
+    title: 'Run the semester',
+    text: 'Tenants pay as usual, balances update themselves and reminders go out by SMS.'
+  }
 ];
 
 export const UniStay: React.FC = () => {
   const pilotLink = whatsappLink(UNISTAY_PILOT_MESSAGE);
+  const [cycle, setCycle] = useState<BillingCycle>('month');
 
   return (
     <div>
@@ -169,7 +183,10 @@ export const UniStay: React.FC = () => {
             <Photo photo={PHOTOS.phonePay} width={720} ratio="4 / 5" />
             <div className={styles.smsCard}>
               <span className={styles.smsFrom}>SMS · Your hostel</span>
-              <p>We have received KES 18,000 for Room 2B, Bed 1. Your January semester balance is KES 0. Thank you.</p>
+              <p>
+                We have received KES 18,000 for Room 2B, Bed 1. Your January semester balance is KES
+                0. Thank you.
+              </p>
               <span className={styles.smsNote}>Example receipt</span>
             </div>
           </div>
@@ -178,7 +195,10 @@ export const UniStay: React.FC = () => {
 
       {/* Setup */}
       <Section padding="lg" background="gray">
-        <SectionHeader eyebrow="Getting started" title="We do the setup. You keep running your hostel." />
+        <SectionHeader
+          eyebrow="Getting started"
+          title="We do the setup. You keep running your hostel."
+        />
         <div className={b.steps} style={{ '--cols': 3 } as React.CSSProperties}>
           {setup.map((step) => (
             <div key={step.title} className={b.step}>
@@ -195,35 +215,68 @@ export const UniStay: React.FC = () => {
           align="center"
           eyebrow="Pricing"
           title="Simple pricing by hostel size"
-          subtitle="Free for pilot hostels during the January semester. After that, one monthly price with everything included."
+          subtitle="Free for pilot hostels during the January semester. After that, pay monthly or per semester, with everything included."
         />
-        <div className={styles.pricing}>
-          {unistayPlans.map((plan) => (
-            <div key={plan.name} className={`${styles.plan} ${plan.highlight ? styles.planHighlight : ''}`}>
-              {plan.highlight && <span className={styles.planTag}>Most hostels</span>}
-              <h3 className={styles.planName}>{plan.name}</h3>
-              <p className={styles.planBeds}>{plan.beds}</p>
-              <p className={styles.planPrice}>
-                {plan.price}
-                <span>{plan.period}</span>
-              </p>
-              <ul className={`${b.checklist} ${styles.planList}`}>
-                {planIncludes.map((item) => (
-                  <li key={item}>
-                    <Check size={16} /> {item}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                href={pilotLink}
-                variant={plan.highlight ? 'primary' : 'secondary'}
-                fullWidth
-                iconRight={<ArrowRight />}
+        <div className={styles.toggleWrap}>
+          <div className={styles.toggle} role="radiogroup" aria-label="Billing period">
+            {(['month', 'semester'] as BillingCycle[]).map((c) => (
+              <button
+                key={c}
+                type="button"
+                role="radio"
+                aria-checked={cycle === c}
+                className={`${styles.toggleBtn} ${cycle === c ? styles.toggleActive : ''}`}
+                onClick={() => setCycle(c)}
               >
-                Start with the free pilot
-              </Button>
-            </div>
-          ))}
+                {c === 'month' ? (
+                  'Monthly'
+                ) : (
+                  <>
+                    Per semester <span className={styles.save}>Save {SEMESTER_DISCOUNT * 100}%</span>
+                  </>
+                )}
+              </button>
+            ))}
+          </div>
+          {cycle === 'semester' && (
+            <p className={styles.toggleNote}>
+              One semester covers {MONTHS_PER_SEMESTER} months, at {SEMESTER_DISCOUNT * 100}% less than paying monthly.
+            </p>
+          )}
+        </div>
+        <div className={styles.pricing}>
+          {unistayPlans.map((plan) => {
+            const { price, period } = planPrice(plan, cycle);
+            return (
+              <div
+                key={plan.name}
+                className={`${styles.plan} ${plan.highlight ? styles.planHighlight : ''}`}
+              >
+                {plan.highlight && <span className={styles.planTag}>Most hostels</span>}
+                <h3 className={styles.planName}>{plan.name}</h3>
+                <p className={styles.planBeds}>{plan.beds}</p>
+                <p className={styles.planPrice}>
+                  {price}
+                  <span>{period}</span>
+                </p>
+                <ul className={`${b.checklist} ${styles.planList}`}>
+                  {planIncludes.map((item) => (
+                    <li key={item}>
+                      <Check size={16} /> {item}
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  href={pilotLink}
+                  variant={plan.highlight ? 'primary' : 'secondary'}
+                  fullWidth
+                  iconRight={<ArrowRight />}
+                >
+                  Start with the free pilot
+                </Button>
+              </div>
+            );
+          })}
         </div>
         <p className={styles.setupNote}>
           {UNISTAY_SETUP_FEE} <strong>Waived for pilot hostels.</strong>
@@ -240,11 +293,17 @@ export const UniStay: React.FC = () => {
       <Section padding="xl" id="pilot">
         <div className={styles.pilot}>
           <div className={styles.pilotCopy}>
-            <img src={unistayLogo} alt="UniStay" className={styles.pilotLogo} width={176} height={48} />
+            <img
+              src={unistayLogo}
+              alt="UniStay"
+              className={styles.pilotLogo}
+              width={176}
+              height={48}
+            />
             <h2>Want UniStay for the January intake?</h2>
             <p className={b.lead}>
-              We are taking a small number of pilot hostels. Setup is free, and if it does not save you time you walk
-              away and keep your data.
+              We are taking a small number of pilot hostels. Setup is free, and if it does not save
+              you time you walk away and keep your data.
             </p>
             <ul className={b.checklist}>
               <li>
@@ -264,7 +323,13 @@ export const UniStay: React.FC = () => {
             <Button href={pilotLink} variant="cta" size="lg" fullWidth icon={<WhatsAppIcon />}>
               Chat on WhatsApp
             </Button>
-            <Button href={CONTACT.phoneHref} variant="secondary" size="lg" fullWidth icon={<Phone />}>
+            <Button
+              href={CONTACT.phoneHref}
+              variant="secondary"
+              size="lg"
+              fullWidth
+              icon={<Phone />}
+            >
               Call {CONTACT.phoneDisplay}
             </Button>
           </div>
