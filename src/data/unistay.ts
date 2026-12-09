@@ -47,7 +47,7 @@ export type BillingCycle = 'month' | 'semester';
 
 /** A semester is billed as 4 months, with a discount to encourage longer subscriptions. */
 export const MONTHS_PER_SEMESTER = 4;
-export const SEMESTER_DISCOUNT = 0.1;
+export const SEMESTER_DISCOUNT = 0.2;
 
 const kes = (n: number) => `KES ${n.toLocaleString('en-KE')}`;
 
