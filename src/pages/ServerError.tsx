@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './ServerError.module.css';
 
@@ -11,6 +11,7 @@ export const ServerError: React.FC<ServerErrorProps> = ({
   error = 'Internal Server Error',
   statusCode = 500,
 }) => {
+  const [errorId] = useState(() => Date.now());
   return (
     <div className={styles.errorContainer}>
       <div className={styles.content}>
@@ -24,7 +25,7 @@ export const ServerError: React.FC<ServerErrorProps> = ({
           <p className={styles.detailsTitle}>Error Details:</p>
           <p className={styles.detailsText}>{error}</p>
           <p className={styles.noticeBox}>
-            Error ID: {Date.now()}
+            Error ID: {errorId}
           </p>
         </div>
 

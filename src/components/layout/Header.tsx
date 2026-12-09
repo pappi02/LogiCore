@@ -1,115 +1,107 @@
-import React, { useState, useEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { Button } from '../atoms/Button';
-import { Icon } from '../atoms/Icon';
-import logoImage from '../../assets/logos/LogiCore_Technologies_logo-no bg.png';
+import logoMark from '../../assets/logos/logicore-mark.png';
 import styles from './Header.module.css';
 
 const navItems = [
-  { label: 'Home', path: '/' },
   { label: 'UniStay', path: '/unistay' },
   { label: 'Services', path: '/services' },
-  { label: 'Portfolio', path: '/portfolio' },
+  { label: 'Work', path: '/portfolio' },
   { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },
 ];
 
 export const Header: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleWhatsAppClick = () => {
-    const message = encodeURIComponent('Hello! I would like to learn more about LogiCore Technologies services.');
-    window.open(`https://wa.me/254790010567?text=${message}`, '_blank');
-  };
+  // Close the mobile menu whenever the route changes.
+  const [lastPath, setLastPath] = useState(location.pathname);
+  if (lastPath !== location.pathname) {
+    setLastPath(location.pathname);
+    setOpen(false);
+  }
 
-  const linkClassName = ({ isActive }: { isActive: boolean }) =>
-    `${styles.navLink} ${isActive ? styles.active : ''}`;
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  const solid = scrolled || open;
 
   return (
-    <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
-      <div className={styles.container}>
-        {/* Logo */}
-        <Link to="/" className={styles.logo} onClick={() => setIsMobileMenuOpen(false)}>
-          <img src={logoImage} alt="LogiCore Technologies" className={styles.logoImage} />
-          <span className={styles.logoText}>LogiCore Technologies</span>
+    <header className={`${styles.header} ${solid ? styles.solid : ''} ${open ? styles.opened : ''}`}>
+      <div className={`container ${styles.bar}`}>
+        <Link to="/" className={styles.brand} aria-label="LogiCore Technologies home">
+          <img src={logoMark} alt="" className={styles.mark} width={36} height={36} />
+          <span className={styles.wordmark}>
+            LogiCore <span>Technologies</span>
+          </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className={styles.desktopNav}>
+        <nav className={styles.nav} aria-label="Main">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
-              end={item.path === '/'}
-              className={linkClassName}
+              className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}
             >
               {item.label}
+              {item.path === '/unistay' && <span className={styles.badge}>New</span>}
             </NavLink>
           ))}
         </nav>
 
-        {/* CTA Button */}
-        <div className={styles.ctaContainer}>
-          <Button
-            variant="cta"
-            size="md"
-            onClick={handleWhatsAppClick}
-            icon={<Icon name="whatsapp" size="sm" />}
-          >
-            WhatsApp Us
+        <div className={styles.actions}>
+          <Button href="/unistay#pilot" size="sm" variant={solid ? 'primary' : 'light'} iconRight={<ArrowRight />}>
+            Book a demo
           </Button>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
-          className={styles.mobileMenuButton}
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+          className={styles.toggle}
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
         >
-          <Icon name={isMobileMenuOpen ? 'close' : 'menu'} size="md" />
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className={styles.mobileMenu}>
-          <nav className={styles.mobileNav}>
-            {navItems.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === '/'}
-                className={({ isActive }) =>
-                  `${styles.mobileNavLink} ${isActive ? styles.active : ''}`
-                }
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-          <div className={styles.mobileCta}>
-            <Button
-              variant="cta"
-              size="lg"
-              onClick={handleWhatsAppClick}
-              icon={<Icon name="whatsapp" size="sm" />}
+      <div className={`${styles.drawer} ${open ? styles.drawerOpen : ''}`}>
+        <nav className={`container ${styles.drawerNav}`} aria-label="Mobile">
+          <NavLink to="/" end className={({ isActive }) => `${styles.drawerLink} ${isActive ? styles.active : ''}`}>
+            Home
+          </NavLink>
+          {navItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) => `${styles.drawerLink} ${isActive ? styles.active : ''}`}
             >
-              WhatsApp Us
+              {item.label}
+              <ArrowRight size={18} />
+            </NavLink>
+          ))}
+          <div className={styles.drawerCta}>
+            <Button href="/unistay#pilot" size="lg" fullWidth iconRight={<ArrowRight />}>
+              Book a UniStay demo
             </Button>
           </div>
-        </div>
-      )}
+        </nav>
+      </div>
     </header>
   );
 };

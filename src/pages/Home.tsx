@@ -1,279 +1,298 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Code2,
+  LayoutDashboard,
+  MapPin,
+  MessageSquareText,
+  PenTool,
+  Plug,
+  ShieldCheck,
+  Smartphone,
+  Wallet,
+} from 'lucide-react';
 import { Button } from '../components/atoms/Button';
-import { Icon } from '../components/atoms/Icon';
-import { Card } from '../components/molecules/Card';
+import { PageHero } from '../components/layout/PageHero';
 import { Section } from '../components/layout/Section';
+import { SectionHeader } from '../components/ui/SectionHeader';
+import { Photo } from '../components/ui/Photo';
+import { ProjectCard } from '../components/ui/ProjectCard';
+import { UniStayMock } from '../components/ui/UniStayMock';
+import { PHOTOS, PROJECTS } from '../data/site';
+import { UNISTAY_TAGLINE, unistayFeatures } from '../data/unistay';
 import unistayLogo from '../assets/unistay/unistay-logo-horizontal-light.svg';
-import { UNISTAY_PILOT_MESSAGE, UNISTAY_TAGLINE, unistayFeatures, whatsappLink } from '../data/unistay';
+import b from '../styles/blocks.module.css';
 import styles from './Home.module.css';
 
+const services = [
+  {
+    icon: Code2,
+    title: 'Websites and booking systems',
+    text: 'Fast, search-friendly sites with bookings, admin areas and the content tools your team needs.',
+  },
+  {
+    icon: Wallet,
+    title: 'M-Pesa and payments',
+    text: 'Daraja STK push, paybill and till integrations that reconcile payments to the right customer.',
+  },
+  {
+    icon: MessageSquareText,
+    title: 'SMS and WhatsApp',
+    text: 'Reminders, receipts and order flows over the channels your customers already use.',
+  },
+  {
+    icon: LayoutDashboard,
+    title: 'Dashboards and internal tools',
+    text: 'Replace spreadsheets with simple systems for stock, bookings, staff and reporting.',
+  },
+];
+
+const process = [
+  { title: 'Discover', text: 'A short call or visit to understand how the business runs today and what slows it down.' },
+  { title: 'Scope and quote', text: 'A written scope with a fixed price and timeline before any work starts.' },
+  { title: 'Build in the open', text: 'Working previews you can click through as we build, not a reveal at the end.' },
+  { title: 'Launch and support', text: 'We deploy, train your team and stay on WhatsApp for fixes and changes.' },
+];
+
+const principles = [
+  {
+    icon: MapPin,
+    title: 'Built in Nairobi, for Kenya',
+    text: 'M-Pesa, SMS, WhatsApp and KRA reporting are where we start, not add-ons.',
+  },
+  {
+    icon: PenTool,
+    title: 'Design and code, one team',
+    text: 'The people who design your system are the people who build and support it.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Fixed scope, honest pricing',
+    text: 'Clear quotes up front. Product prices are published on the site.',
+  },
+  {
+    icon: Plug,
+    title: 'You own what we build',
+    text: 'Custom projects come with the source code and accounts in your name.',
+  },
+];
+
 export const Home: React.FC = () => {
-  const handleWhatsAppClick = () => {
-    const message = encodeURIComponent('Hello! I would like to learn more about LogiCore Technologies services.');
-    window.open(`https://wa.me/254790010567?text=${message}`, '_blank');
-  };
-
-  const services = [
-    {
-      icon: 'code',
-      title: 'Web Development',
-      description: 'Custom websites and web applications built with modern technologies',
-    },
-    {
-      icon: 'mobile',
-      title: 'Mobile Apps',
-      description: 'Native and cross-platform mobile applications for iOS and Android',
-    },
-    {
-      icon: 'cloud',
-      title: 'Cloud Solutions',
-      description: 'Scalable cloud infrastructure and deployment services',
-    },
-    {
-      icon: 'design',
-      title: 'UI/UX Design',
-      description: 'Beautiful and intuitive user interfaces that drive engagement',
-    },
-    {
-      icon: 'consulting',
-      title: 'Digital Consulting',
-      description: 'Strategic guidance for your digital transformation journey',
-    },
-  ];
-
-  const audiences = [
-    {
-      title: 'Individuals',
-      description: 'Personal projects and portfolio websites',
-      icon: '👤',
-    },
-    {
-      title: 'SMEs',
-      description: 'Booking, payment and admin systems for growing businesses',
-      icon: '🏢',
-    },
-    {
-      title: 'Hostel Owners',
-      description: 'Hostel management with UniStay',
-      icon: '🏠',
-    },
-    {
-      title: 'NGOs',
-      description: 'Non-profit organizations making an impact',
-      icon: '🌍',
-    },
-  ];
-
-  const features = [
-    'Hands-on Full-Stack Engineering',
-    'M-Pesa & WhatsApp Integrations',
-    'Products Built for Local Workflows',
-    'Responsive WhatsApp Support',
-    'Real Client Work: The Hideaway Resort',
-    'Clear Fixed Quotes',
-  ];
-
   return (
-    <div className={styles.home}>
-      {/* Hero Section */}
-      <Section padding="xl" className={styles.hero}>
-        <div className={styles.heroWrapper}>
-          {/* Offer Banner */}
-          <div className={styles.offerBanner}>
-            {/* Accent Lines */}
-            <div className={styles.accentLine1}></div>
-            <div className={styles.accentLine2}></div>
-            <div className={styles.accentLine3}></div>
-            <div className={styles.accentLine4}></div>
-            <div className={styles.accentLine5}></div>
-            <div className={styles.accentLine6}></div>
-            
-            {/* Layered Shapes */}
-            <div className={styles.bannerLayer1}>
-              <div className={styles.layer1Content}>
-                <span className={styles.limitedOffer}>LIMITED TIME OFFER</span>
+    <div>
+      <PageHero
+        size="lg"
+        eyebrow={
+          <Link to="/unistay" className={styles.announce}>
+            <span className={styles.announceTag}>New</span>
+            UniStay free pilot for the January semester
+            <ArrowRight size={14} />
+          </Link>
+        }
+        title={
+          <>
+            Software that runs <span className="text-gradient">Kenyan businesses.</span>
+          </>
+        }
+        subtitle="LogiCore Technologies builds business systems with M-Pesa, SMS and WhatsApp built in. Our product, UniStay, helps private student hostels fill beds and collect rent without spreadsheets."
+        actions={
+          <>
+            <Button href="/unistay" size="lg" iconRight={<ArrowRight />}>
+              Explore UniStay
+            </Button>
+            <Button href="/services" size="lg" variant="outlineLight">
+              Build a custom system
+            </Button>
+          </>
+        }
+        aside={
+          <div className={styles.heroVisual}>
+            <UniStayMock />
+            <div className={styles.floatCard}>
+              <span className={styles.floatIcon}>
+                <Smartphone size={18} />
+              </span>
+              <div>
+                <strong>Rent paid via M-Pesa</strong>
+                <span>Matched to Room 2B · Bed 1</span>
               </div>
-            </div>
-            <div className={styles.bannerLayer2}></div>
-            <div className={styles.bannerLayer3}>
-              <div className={styles.layer3Content}>
-                <div className={styles.mainOffer}>60 DAYS FREE</div>
-              </div>
-            </div>
-            <div className={styles.bannerLayer4}></div>
-            
-            {/* Content Overlay */}
-            <div className={styles.bannerContent}>
-              <div className={styles.offerSubText}>Web/App Support & Maintenance</div>
-              <div className={styles.offerCTA}>FOR EVERY PROJECT</div>
-            </div>
-            
-            {/* Circular Badge */}
-            <div className={styles.circleBadge}>
-              <div className={styles.badgeInner}>
-                <span className={styles.badgeIcon}>✓</span>
-              </div>
+              <CheckCircle2 size={18} className={styles.floatCheck} />
             </div>
           </div>
+        }
+      >
+        <ul className={styles.heroFacts}>
+          <li>
+            <CheckCircle2 size={16} /> M-Pesa Daraja built in
+          </li>
+          <li>
+            <CheckCircle2 size={16} /> Based in Nairobi
+          </li>
+          <li>
+            <CheckCircle2 size={16} /> Live client systems
+          </li>
+        </ul>
+      </PageHero>
 
-          <div className={styles.heroContent}>
-            <h1 className={styles.heroTitle}>
-              Software that runs Kenyan businesses
-            </h1>
-            <p className={styles.heroSubtext}>
-              LogiCore Technologies builds and sells business systems with M-Pesa built in.
-              Our flagship product, UniStay, helps private student hostels track beds,
-              collect rent and send reminders without spreadsheets.
-            </p>
-            <div className={styles.heroActions}>
-            <Button
-              variant="cta"
-              size="lg"
-              onClick={handleWhatsAppClick}
-              icon={<Icon name="whatsapp" size="sm" />}
-            >
-              Talk to Us on WhatsApp
-            </Button>
-            <Button variant="secondary" size="lg" href="/unistay">
-              Meet UniStay
-            </Button>
-          </div>
-          </div>
-        </div>
-        <div className={styles.heroPattern}>
-          <div className={styles.patternGrid}>
-            {[...Array(20)].map((_, i) => (
-              <div key={i} className={styles.patternDot} />
+      {/* Client strip */}
+      <div className={styles.clients}>
+        <div className={`container ${styles.clientsInner}`}>
+          <span className={styles.clientsLabel}>Systems we have shipped for</span>
+          <ul className={styles.clientList}>
+            {PROJECTS.map((p) => (
+              <li key={p.slug}>
+                <a href={p.url} target="_blank" rel="noopener noreferrer">
+                  {p.name}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
-      </Section>
+      </div>
 
-      {/* Product: UniStay */}
-      <Section padding="xl" background="gray" id="unistay">
-        <div className={styles.productWrapper}>
-          <div className={styles.productIntro}>
-            <span className={styles.productEyebrow}>Our product</span>
-            <img src={unistayLogo} alt="UniStay" className={styles.productLogo} />
-            <h2 className={styles.productTitle}>{UNISTAY_TAGLINE}</h2>
-            <p className={styles.productText}>
-              Hostel management for private student hostels in Kenya. Bed-level occupancy,
-              semester billing, M-Pesa on your own paybill, SMS reminders and a monthly
-              rental income (MRI) tax report.
+      {/* UniStay */}
+      <Section padding="xl" id="unistay">
+        <div className={b.split}>
+          <div className={b.stack}>
+            <span className="eyebrow">Our product</span>
+            <img src={unistayLogo} alt="UniStay" className={styles.productLogo} width={176} height={48} />
+            <h2>{UNISTAY_TAGLINE}</h2>
+            <p className={b.lead}>
+              UniStay is hostel management software for private student hostels in Kenya. Track every bed for the
+              semester, collect rent on your own M-Pesa paybill and let SMS reminders do the chasing.
             </p>
-            <p className={styles.productOffer}>
-              Free pilot for hostels during the January semester.
-            </p>
-            <div className={styles.heroActions}>
-              <Button
-                variant="cta"
-                size="lg"
-                href={whatsappLink(UNISTAY_PILOT_MESSAGE)}
-                icon={<Icon name="whatsapp" size="sm" />}
-              >
-                Join the pilot
+            <ul className={b.checklist}>
+              <li>
+                <CheckCircle2 size={18} /> Rent goes straight to your own paybill or till
+              </li>
+              <li>
+                <CheckCircle2 size={18} /> Payments matched to tenants automatically
+              </li>
+              <li>
+                <CheckCircle2 size={18} /> From KES 3,500 a month, free during the January pilot
+              </li>
+            </ul>
+            <div className={styles.inlineActions}>
+              <Button href="/unistay" iconRight={<ArrowRight />}>
+                See how UniStay works
               </Button>
-              <Button variant="primary" size="lg" href="/unistay">
-                See features and pricing
+              <Button href="/unistay#pricing" variant="secondary">
+                View pricing
               </Button>
             </div>
           </div>
-          <div className={styles.productFeatures}>
-            {unistayFeatures.slice(0, 4).map((feature) => (
-              <Card key={feature.title} shadow="sm" padding="md">
-                <div className={styles.productFeature}>
-                  <Icon name={feature.icon} size="md" color="var(--color-blue)" />
-                  <div>
-                    <h3 className={styles.productFeatureTitle}>{feature.title}</h3>
-                    <p className={styles.productFeatureText}>{feature.description}</p>
-                  </div>
-                </div>
-              </Card>
-            ))}
+          <div className={styles.photoStack}>
+            <Photo photo={PHOTOS.students} width={720} ratio="4 / 5" className={styles.photoMain} />
+            <div className={styles.photoBadge}>
+              <strong>Built for semester life</strong>
+              <span>Intake, deposits, balances and move-outs per bed.</span>
+            </div>
           </div>
         </div>
-      </Section>
 
-      {/* Services Snapshot */}
-      <Section padding="xl">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Custom Systems</h2>
-          <p className={styles.sectionSubtitle}>
-            Need something UniStay does not cover? We also design and build custom systems.
-          </p>
-        </div>
-        <div className="grid grid-cols-3 gap-6">
-          {services.map((service, index) => (
-            <Card key={index} hoverable shadow="md" padding="lg">
-              <div className={styles.serviceCard}>
-                <div className={styles.serviceIcon}>
-                  <Icon name={service.icon} size="xl" color="var(--color-blue)" />
-                </div>
-                <h3 className={styles.serviceTitle}>{service.title}</h3>
-                <p className={styles.serviceDescription}>{service.description}</p>
-              </div>
-            </Card>
+        <div className={`${b.featureGrid} ${styles.featureGrid}`}>
+          {unistayFeatures.map(({ icon: FeatureIcon, title, description }) => (
+            <div key={title} className={b.featureCell}>
+              <span className={b.iconTile}>
+                <FeatureIcon size={20} strokeWidth={1.75} />
+              </span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
           ))}
         </div>
       </Section>
 
-      {/* Who We Serve */}
+      {/* Custom systems */}
       <Section padding="xl" background="gray">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Who We Serve</h2>
-          <p className={styles.sectionSubtitle}>
-            Small and growing organisations in Kenya
-          </p>
+        <div className={`${b.split} ${b.splitReverse}`}>
+          <div>
+            <SectionHeader
+              eyebrow="Custom systems"
+              title="Need something built for your business?"
+              subtitle="Beyond UniStay, we design and build web systems for Kenyan businesses. Every project is scoped and quoted up front."
+            />
+            <div className={styles.serviceList}>
+              {services.map(({ icon: ServiceIcon, title, text }) => (
+                <div key={title} className={styles.serviceItem}>
+                  <span className={b.iconTile}>
+                    <ServiceIcon size={20} strokeWidth={1.75} />
+                  </span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className={styles.inlineActions}>
+              <Button href="/services" variant="secondary" iconRight={<ArrowRight />}>
+                All services
+              </Button>
+            </div>
+          </div>
+          <Photo photo={PHOTOS.devTeam} width={720} ratio="4 / 5" />
         </div>
-        <div className="grid grid-cols-4 gap-6">
-          {audiences.map((audience, index) => (
-            <Card key={index} bordered shadow="sm" padding="lg">
-              <div className={styles.audienceCard}>
-                <div className={styles.audienceIcon}>{audience.icon}</div>
-                <h3 className={styles.audienceTitle}>{audience.title}</h3>
-                <p className={styles.audienceDescription}>{audience.description}</p>
-              </div>
-            </Card>
+      </Section>
+
+      {/* Work */}
+      <Section padding="xl">
+        <SectionHeader
+          eyebrow="Client work"
+          title="Live systems, real businesses"
+          subtitle="A few of the platforms we have designed, built and launched."
+          action={
+            <Link to="/portfolio" className={styles.textLink}>
+              View all work <ArrowUpRight size={16} />
+            </Link>
+          }
+        />
+        <div className={b.projectGrid}>
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      </Section>
+
+      {/* Process */}
+      <Section padding="lg" background="gray">
+        <SectionHeader eyebrow="How we work" title="From first call to launch" />
+        <div className={b.steps}>
+          {process.map((step) => (
+            <div key={step.title} className={b.step}>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
           ))}
         </div>
       </Section>
 
       {/* Why LogiCore */}
-      <Section padding="xl">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Why LogiCore Technologies</h2>
-          <p className={styles.sectionSubtitle}>
-            A small, hands-on team that builds for the Kenyan market
-          </p>
+      <section className={styles.why}>
+        <Photo photo={PHOTOS.nairobi} width={1600} ratio="auto" className={styles.whyBg} sizes="100vw" />
+        <div className={`container ${styles.whyInner}`}>
+          <SectionHeader
+            tone="dark"
+            eyebrow="Why LogiCore"
+            title="A small studio that ships"
+            subtitle="We are a hands-on Nairobi team. You talk to the people building your product."
+          />
+          <div className={styles.whyGrid}>
+            {principles.map(({ icon: PrincipleIcon, title, text }) => (
+              <div key={title} className={styles.whyCard}>
+                <span className={`${b.iconTile} ${b.iconTileDark}`}>
+                  <PrincipleIcon size={20} strokeWidth={1.75} />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="grid grid-cols-3 gap-4">
-          {features.map((feature, index) => (
-            <div key={index} className={styles.featureItem}>
-              <Icon name="check" size="md" color="var(--color-blue)" />
-              <span className={styles.featureText}>{feature}</span>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* CTA Section */}
-      <Section padding="xl" background="navy">
-        <div className={styles.ctaSection}>
-          <h2 className={styles.ctaTitle}>Run a student hostel?</h2>
-          <p className={styles.ctaText}>
-            Book a short UniStay demo and join the free January pilot. Building something else?
-            Tell us what you need and we will reply with a clear scope and quote.
-          </p>
-          <Button
-            variant="cta"
-            size="lg"
-            onClick={handleWhatsAppClick}
-            icon={<Icon name="whatsapp" size="sm" />}
-          >
-            Talk to Us on WhatsApp
-          </Button>
-        </div>
-      </Section>
+      </section>
     </div>
   );
 };

@@ -1,0 +1,82 @@
+.hero {
+  position: relative;
+  color: var(--white);
+  overflow: hidden;
+  background:
+    radial-gradient(55% 70% at 88% 10%, rgba(14, 165, 233, 0.24) 0%, transparent 65%),
+    radial-gradient(45% 60% at 5% 95%, rgba(37, 99, 235, 0.3) 0%, transparent 65%),
+    var(--brand-950);
+}
+
+.md { padding: calc(var(--header-h) + clamp(48px, 7vw, 88px)) 0 clamp(56px, 7vw, 96px); }
+.lg { padding: calc(var(--header-h) + clamp(48px, 8vw, 104px)) 0 clamp(64px, 8vw, 120px); }
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 70% at 50% 30%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 30%, #000 30%, transparent 80%);
+  pointer-events: none;
+}
+
+.inner { position: relative; }
+
+.withAside {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 72px);
+  align-items: center;
+}
+
+.copy { max-width: 720px; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 6px 14px 6px 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--slate-200);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.title {
+  color: var(--white);
+  margin-bottom: 20px;
+  letter-spacing: -0.035em;
+}
+
+.lg .title { font-size: clamp(2.5rem, 5.4vw + 0.4rem, 4.5rem); line-height: 1.04; }
+
+.subtitle {
+  font-size: clamp(1.0625rem, 0.6vw + 0.95rem, 1.25rem);
+  line-height: 1.65;
+  color: var(--slate-300);
+  max-width: 600px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.aside { position: relative; }
+
+@media (max-width: 960px) {
+  .withAside { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .actions > * { flex: 1 1 100%; }
+}

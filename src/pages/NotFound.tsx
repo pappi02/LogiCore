@@ -1,27 +1,23 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { ArrowLeft, MessageCircle } from 'lucide-react';
 import { Button } from '../components/atoms/Button';
-import styles from './NotFound.module.css';
+import { PageHero } from '../components/layout/PageHero';
 
-export const NotFound: React.FC = () => {
-  return (
-    <div className={styles.container}>
-      <div className={styles.content}>
-        <h1 className={styles.code}>404</h1>
-        <h2 className={styles.title}>Page Not Found</h2>
-        <p className={styles.message}>
-          The page you're looking for doesn't exist or has been moved. 
-          Let's get you back on track.
-        </p>
-        <div className={styles.actions}>
-          <Link to="/">
-            <Button variant="primary">Return Home</Button>
-          </Link>
-          <Link to="/contact">
-            <Button variant="secondary">Contact Support</Button>
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-};
+export const NotFound: React.FC = () => (
+  <PageHero
+    size="lg"
+    eyebrow={<span style={{ paddingLeft: 6 }}>Error 404</span>}
+    title="This page does not exist."
+    subtitle="The link may be old or mistyped. Head back home, or tell us what you were looking for."
+    actions={
+      <>
+        <Button href="/" size="lg" variant="light" icon={<ArrowLeft />}>
+          Back to home
+        </Button>
+        <Button href="/contact" size="lg" variant="outlineLight" icon={<MessageCircle />}>
+          Contact us
+        </Button>
+      </>
+    }
+  />
+);

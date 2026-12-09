@@ -1,42 +1,27 @@
-import React, { useState, useEffect } from 'react';
-import { Icon } from '../atoms/Icon';
+import React, { useEffect, useState } from 'react';
+import { WhatsAppIcon } from '../atoms/WhatsAppIcon';
+import { GENERAL_MESSAGE, whatsappLink } from '../../data/site';
 import styles from './WhatsAppWidget.module.css';
 
-export interface WhatsAppWidgetProps {
-  phoneNumber?: string;
-  message?: string;
-}
-
-export const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({
-  phoneNumber = '254790010567',
-  message = 'Hello! I would like to learn more about LogiCore Technologies services.',
-}) => {
-  const [isVisible, setIsVisible] = useState(false);
+export const WhatsAppWidget: React.FC<{ message?: string }> = ({ message = GENERAL_MESSAGE }) => {
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsVisible(window.scrollY > 300);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setVisible(window.scrollY > 480);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleClick = () => {
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
-  };
-
-  if (!isVisible) return null;
-
   return (
-    <button
-      className={styles.widget}
-      onClick={handleClick}
-      aria-label="Chat on WhatsApp"
-      title="Chat on WhatsApp"
+    <a
+      href={whatsappLink(message)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${styles.widget} ${visible ? styles.visible : ''}`}
+      aria-label="Chat with LogiCore on WhatsApp"
+      tabIndex={visible ? 0 : -1}
     >
-      <Icon name="whatsapp" size="lg" />
-    </button>
+      <WhatsAppIcon size={26} />
+    </a>
   );
 };

@@ -1,179 +1,224 @@
 /* ============================================================================
-   GLOBAL STYLES & RESET
+   LOGICORE DESIGN SYSTEM: tokens, reset, base type and shared utilities
    ============================================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap');
-
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 :root {
-  /* Colors */
-  --color-navy: #1a2332;
-  --color-charcoal: #2d3748;
-  --color-white: #ffffff;
-  --color-blue: #0ea5e9;
-  --color-teal: #14b8a6;
-  --color-gray-50: #f8fafc;
-  --color-gray-100: #f1f5f9;
-  --color-gray-200: #e2e8f0;
-  --color-gray-300: #cbd5e1;
-  --color-gray-500: #64748b;
-  --color-gray-700: #334155;
-  --color-whatsapp: #25D366;
+  /* Brand (taken from the LogiCore hexagon mark: deep navy to cyan) */
+  --brand-950: #050b1f;
+  --brand-900: #0a1330;
+  --brand-800: #111f4d;
+  --brand-700: #1a2f7a;
+  --brand-600: #1f4fd1;
+  --brand-500: #2563eb;
+  --brand-400: #3b82f6;
+  --cyan-500: #0ea5e9;
+  --cyan-400: #29b6e8;
+  --cyan-300: #67d3f5;
+  --brand-gradient: linear-gradient(135deg, #1f4fd1 0%, #0ea5e9 100%);
 
-  /* Typography */
-  --font-heading: 'Poppins', 'Inter', -apple-system, sans-serif;
-  --font-body: 'Inter', -apple-system, sans-serif;
-  
-  /* Spacing */
+  /* Neutrals */
+  --ink: #0b1220;
+  --ink-2: #1e293b;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50: #f8fafc;
+  --white: #ffffff;
+  --whatsapp: #25d366;
+  --whatsapp-dark: #1ebe5b;
+  --success: #16a34a;
+  --warning: #d97706;
+
+  /* Legacy aliases (kept so older modules keep working) */
+  --color-navy: var(--ink);
+  --color-charcoal: var(--ink-2);
+  --color-white: var(--white);
+  --color-blue: var(--brand-500);
+  --color-teal: var(--cyan-500);
+  --color-gray-50: var(--slate-50);
+  --color-gray-100: var(--slate-100);
+  --color-gray-200: var(--slate-200);
+  --color-gray-300: var(--slate-300);
+  --color-gray-500: var(--slate-500);
+  --color-gray-700: var(--slate-600);
+  --color-whatsapp: var(--whatsapp);
+
+  /* Type */
+  --font-display: 'Sora', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-display);
+
+  /* Spacing scale (4px base) */
   --spacing-1: 4px;
   --spacing-2: 8px;
   --spacing-3: 12px;
   --spacing-4: 16px;
+  --spacing-5: 20px;
   --spacing-6: 24px;
   --spacing-8: 32px;
+  --spacing-10: 40px;
   --spacing-12: 48px;
   --spacing-16: 64px;
   --spacing-20: 80px;
   --spacing-24: 96px;
+  --spacing-32: 128px;
 
-  /* Border Radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(26, 35, 50, 0.1);
-  --shadow-md: 0 4px 6px rgba(26, 35, 50, 0.1);
-  --shadow-lg: 0 10px 25px rgba(26, 35, 50, 0.15);
-  --shadow-xl: 0 20px 40px rgba(26, 35, 50, 0.2);
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(11, 18, 32, 0.06);
+  --shadow-sm: 0 1px 3px rgba(11, 18, 32, 0.08), 0 1px 2px rgba(11, 18, 32, 0.04);
+  --shadow-md: 0 8px 24px -8px rgba(11, 18, 32, 0.12);
+  --shadow-lg: 0 24px 48px -16px rgba(11, 18, 32, 0.18);
+  --shadow-xl: 0 40px 80px -24px rgba(5, 11, 31, 0.35);
+  --ring: 0 0 0 4px rgba(37, 99, 235, 0.18);
 
-  /* Transitions */
-  --transition-default: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* Layout */
+  --container: 1200px;
+  --header-h: 72px;
 
-  /* Z-Index */
-  --z-dropdown: 10;
-  --z-sticky: 20;
-  --z-modal: 40;
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-default: 160ms var(--ease);
+  --transition-slow: 320ms var(--ease);
+
+  --z-sticky: 50;
+  --z-modal: 100;
 }
 
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-body);
-  font-size: clamp(16px, 2vw, 18px);
-  line-height: 1.6;
-  color: var(--color-navy);
-  background-color: var(--color-white);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--white);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* Headings */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.2;
-  margin-bottom: var(--spacing-4);
-  color: var(--color-navy);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: inherit;
+  text-wrap: balance;
 }
 
-h1 { font-size: clamp(32px, 5vw, 48px); }
-h2 { font-size: clamp(28px, 4vw, 40px); }
-h3 { font-size: clamp(24px, 3.5vw, 32px); }
-h4 { font-size: clamp(20px, 3vw, 24px); }
-h5 { font-size: clamp(18px, 2.5vw, 20px); }
-h6 { font-size: 16px; }
+h1 { font-size: clamp(2.25rem, 5vw + 0.5rem, 4rem); }
+h2 { font-size: clamp(1.75rem, 3vw + 0.5rem, 2.75rem); }
+h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+h4 { font-size: 1.0625rem; letter-spacing: -0.01em; }
 
-/* Paragraphs */
-p {
-  margin-bottom: var(--spacing-4);
-}
+p { text-wrap: pretty; }
 
-/* Links */
 a {
-  color: var(--color-blue);
+  color: var(--brand-500);
   text-decoration: none;
   transition: color var(--transition-default);
 }
 
-a:hover {
-  color: var(--color-teal);
+a:hover { color: var(--brand-600); }
+
+:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--color-blue);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
-/* Buttons */
 button {
-  font-family: inherit;
+  font: inherit;
   cursor: pointer;
   border: none;
   background: none;
+  color: inherit;
 }
 
-button:focus-visible {
-  outline: 2px solid var(--color-blue);
-  outline-offset: 2px;
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
 }
 
-/* Form Elements */
-input, textarea, select {
-  font-family: inherit;
-  font-size: inherit;
-  line-height: inherit;
-}
+ul,
+ol { list-style: none; }
 
-input:focus, textarea:focus, select:focus {
-  outline: 2px solid var(--color-blue);
-  outline-offset: 0;
-}
-
-/* Lists */
-ul, ol {
-  padding-left: var(--spacing-6);
-  margin-bottom: var(--spacing-4);
-}
-
-/* Images */
-img {
-  max-width: 100%;
-  height: auto;
+img,
+svg,
+video {
   display: block;
+  max-width: 100%;
 }
 
-/* Selection */
+img { height: auto; }
+
 ::selection {
-  background-color: var(--color-blue);
-  color: var(--color-white);
+  background: var(--brand-500);
+  color: var(--white);
 }
 
-/* Accessibility - Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+main { min-height: 60vh; }
+
+/* ---------------------------------------------------------------------------
+   Shared utilities
+   --------------------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 32px);
 }
 
-/* Screen Reader Only */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-500);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #60a5fa 0%, #67d3f5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -184,4 +229,28 @@ img {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
+}
+
+/* Grid helpers still used by Contact / legal pages */
+.grid { display: grid; }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gap-6 { gap: var(--spacing-6); }
+.gap-8 { gap: var(--spacing-8); }
+.gap-12 { gap: var(--spacing-12); }
+
+@media (max-width: 900px) {
+  .grid-cols-2,
+  .grid-cols-3 { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
