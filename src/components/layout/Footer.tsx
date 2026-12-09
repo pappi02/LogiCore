@@ -14,7 +14,6 @@ const columns = [
       { label: 'UniStay overview', to: '/unistay' },
       { label: 'Features', to: '/unistay#features' },
       { label: 'Pricing', to: '/unistay#pricing' },
-      { label: 'Free January pilot', to: '/unistay#pilot' },
     ],
   },
   {
@@ -36,17 +35,15 @@ export const Footer: React.FC = () => {
       <div className="container">
         <div className={styles.cta}>
           <div>
-            <h2 className={styles.ctaTitle}>Have a hostel, or a system in mind?</h2>
-            <p className={styles.ctaText}>
-              Book a UniStay demo or tell us what you need. We reply on WhatsApp with next steps.
-            </p>
+            <h2 className={styles.ctaTitle}>Run a hostel, or need a system built?</h2>
+            <p className={styles.ctaText}>Book a UniStay demo or tell us about your project. We reply on WhatsApp.</p>
           </div>
           <div className={styles.ctaActions}>
-            <Button href="/unistay#pilot" variant="light" size="lg" iconRight={<ArrowRight />}>
+            <Button href="/unistay#pilot" variant="light" size="md" iconRight={<ArrowRight />}>
               Book a demo
             </Button>
-            <Button href={whatsappLink(GENERAL_MESSAGE)} variant="outlineLight" size="lg" icon={<WhatsAppIcon />}>
-              WhatsApp us
+            <Button href={whatsappLink(GENERAL_MESSAGE)} variant="outlineLight" size="md" icon={<WhatsAppIcon />}>
+              WhatsApp
             </Button>
           </div>
         </div>
@@ -54,13 +51,13 @@ export const Footer: React.FC = () => {
         <div className={styles.grid}>
           <div className={styles.brandCol}>
             <Link to="/" className={styles.brand}>
-              <img src={logoMark} alt="" width={36} height={36} />
+              <img src={logoMark} alt="" width={24} height={24} />
               <span>LogiCore Technologies</span>
             </Link>
-            <p className={styles.about}>
-              A Nairobi software studio building business systems for Kenya, with M-Pesa, SMS and WhatsApp built in.
-              Makers of UniStay.
-            </p>
+            <p className={styles.about}>Business software for Kenya, with M-Pesa, SMS and WhatsApp built in.</p>
+            <span className={styles.status}>
+              <i aria-hidden="true" /> Taking pilot hostels for January
+            </span>
           </div>
 
           {columns.map((col) => (
@@ -79,21 +76,21 @@ export const Footer: React.FC = () => {
           ))}
 
           <div>
-            <h3 className={styles.colTitle}>Get in touch</h3>
+            <h3 className={styles.colTitle}>Contact</h3>
             <ul className={styles.list}>
               <li>
-                <a href={`mailto:${CONTACT.email}`} className={styles.contact}>
-                  <Mail size={16} /> {CONTACT.email}
+                <a href={`mailto:${CONTACT.email}`} className={styles.link}>
+                  <Mail size={14} /> {CONTACT.email}
                 </a>
               </li>
               <li>
-                <a href={CONTACT.phoneHref} className={styles.contact}>
-                  <Phone size={16} /> {CONTACT.phoneDisplay}
+                <a href={CONTACT.phoneHref} className={styles.link}>
+                  <Phone size={14} /> {CONTACT.phoneDisplay}
                 </a>
               </li>
               <li>
-                <span className={styles.contact}>
-                  <MapPin size={16} /> {CONTACT.location}
+                <span className={styles.link}>
+                  <MapPin size={14} /> {CONTACT.location}
                 </span>
               </li>
             </ul>
@@ -101,7 +98,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className={styles.bottom}>
-          <p>© {year} LogiCore Technologies. All rights reserved.</p>
+          <p>© {year} LogiCore Technologies</p>
           <div className={styles.bottomLinks}>
             <Link to="/privacy">Privacy</Link>
             <Link to="/terms">Terms</Link>
@@ -113,7 +110,7 @@ export const Footer: React.FC = () => {
                   <React.Fragment key={p.id}>
                     <a href={p.page} target="_blank" rel="noopener noreferrer">
                       {p.credit}
-                      <ArrowUpRight size={11} />
+                      <ArrowUpRight size={10} />
                     </a>
                     {i < arr.length - 1 ? ', ' : '.'}
                   </React.Fragment>
@@ -122,6 +119,9 @@ export const Footer: React.FC = () => {
             </details>
           </div>
         </div>
+      </div>
+      <div className={styles.wordmark} aria-hidden="true">
+        LogiCore
       </div>
     </footer>
   );

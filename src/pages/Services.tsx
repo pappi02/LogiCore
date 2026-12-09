@@ -113,8 +113,8 @@ export const Services: React.FC = () => (
     </Section>
 
     <Section padding="xl" background="gray">
-      <div className={b.split}>
-        <Photo photo={PHOTOS.phoneOwner} width={720} ratio="4 / 5" />
+      <div className={`${b.split} ${b.splitMediaFirst}`}>
+        <Photo photo={PHOTOS.phoneOwner} width={560} ratio="4 / 3" />
         <div>
           <SectionHeader
             eyebrow="How we work"

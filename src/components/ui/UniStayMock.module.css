@@ -5,13 +5,13 @@
   --us-ink: #10201f;
   --us-sand: #faf6ef;
   width: 100%;
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--white);
   color: var(--us-ink);
   box-shadow: var(--shadow-xl);
   border: 1px solid rgba(255, 255, 255, 0.6);
   overflow: hidden;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -43,7 +43,7 @@
   padding: 2px 8px;
 }
 
-.body { padding: 18px; display: grid; gap: 14px; background: var(--us-sand); }
+.body { padding: 14px; display: grid; gap: 10px; background: var(--us-sand); }
 
 .topRow { display: flex; align-items: center; gap: 10px; }
 .mark { width: 32px; height: 32px; border-radius: 8px; }

@@ -185,7 +185,7 @@ export const Home: React.FC = () => {
             </div>
           </div>
           <div className={styles.photoStack}>
-            <Photo photo={PHOTOS.students} width={720} ratio="4 / 5" className={styles.photoMain} />
+            <Photo photo={PHOTOS.students} width={560} ratio="4 / 3" className={styles.photoMain} />
             <div className={styles.photoBadge}>
               <strong>Built for semester life</strong>
               <span>Intake, deposits, balances and move-outs per bed.</span>
@@ -234,7 +234,7 @@ export const Home: React.FC = () => {
               </Button>
             </div>
           </div>
-          <Photo photo={PHOTOS.devTeam} width={720} ratio="4 / 5" />
+          <Photo photo={PHOTOS.devTeam} width={560} ratio="4 / 3" />
         </div>
       </Section>
 
