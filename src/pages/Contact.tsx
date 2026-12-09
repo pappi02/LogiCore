@@ -260,7 +260,7 @@ export const Contact: React.FC = () => {
                 <Icon name="whatsapp" size="lg" color="var(--color-whatsapp)" />
                 <div>
                   <h4>WhatsApp</h4>
-                  <p>Available 24/7 for instant support</p>
+                  <p>The fastest way to reach us</p>
                   <Button
                     variant="cta"
                     size="md"
@@ -274,8 +274,7 @@ export const Contact: React.FC = () => {
             </div>
             <div className={styles.businessHours}>
               <h4>Business Hours</h4>
-              <p>Every day: 24/7</p>
-              <p className={styles.note}>Our team is available around the clock.</p>
+              <p>We reply to messages within one working day.</p>
             </div>
           </div>
         </div>

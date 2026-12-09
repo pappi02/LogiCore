@@ -14,15 +14,14 @@ export const Footer: React.FC = () => {
   const quickLinks = [
     { label: 'Home', path: '/' },
     { label: 'About Us', path: '/about' },
+    { label: 'Services', path: '/services' },
     { label: 'Portfolio', path: '/portfolio' },
     { label: 'Why Us', path: '/why-us' },
   ];
 
-  const services = [
-    { label: 'Web Development', path: '/services#web' },
-    { label: 'Mobile Apps', path: '/services#mobile' },
-    { label: 'Cloud Solutions', path: '/services#cloud' },
-    { label: 'UI/UX Design', path: '/services#design' },
+  const products = [
+    { label: 'UniStay: hostel management', path: '/unistay' },
+    { label: 'Custom systems', path: '/services' },
   ];
 
   return (
@@ -35,7 +34,7 @@ export const Footer: React.FC = () => {
               <img src={logoImage} alt="LogiCore Technologies" className={styles.logoImage} />
             </div>
             <p className={styles.description}>
-              Modern technology solutions for your business. We deliver innovative digital experiences that drive growth and success.
+              LogiCore Technologies builds business software for Kenya, with M-Pesa built in. Makers of UniStay, hostel management for student hostels.
             </p>
             <Button
               variant="cta"
@@ -63,9 +62,9 @@ export const Footer: React.FC = () => {
 
           {/* Services */}
           <div className={styles.column}>
-            <h4 className={styles.columnTitle}>Services</h4>
+            <h4 className={styles.columnTitle}>Products</h4>
             <ul className={styles.linkList}>
-              {services.map((link) => (
+              {products.map((link) => (
                 <li key={link.path}>
                   <Link to={link.path} className={styles.link}>
                     {link.label}

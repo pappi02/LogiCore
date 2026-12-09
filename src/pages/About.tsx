@@ -41,17 +41,17 @@ export const About: React.FC = () => {
           <h1 className={styles.mainTitle}>About LogiCore Technologies</h1>
           <div className={styles.overviewContent}>
             <p className={styles.leadText}>
-              LogiCore Technologies is a modern digital solutions provider dedicated to helping businesses
-              transform and thrive in the digital age.
+              LogiCore Technologies is a Kenyan software company. We build and sell business systems
+              that fit how local businesses actually work, with M-Pesa, SMS and WhatsApp built in.
             </p>
             <p>
-              We specialize in creating innovative web and mobile applications, cloud infrastructure, and
-              digital strategies that drive measurable results. Our team combines technical expertise with
-              creative problem-solving to deliver solutions that exceed expectations.
+              Our flagship product is UniStay, hostel management software for private student hostels:
+              bed-level occupancy, semester billing, rent collection on the hostel's own paybill,
+              SMS reminders and a monthly rental income tax report.
             </p>
             <p>
-              With over a decade of experience, we've partnered with businesses of all sizes - from
-              startups to enterprises - helping them navigate digital transformation and achieve their goals.
+              We also take on custom work, from booking websites to admin dashboards. Our client work
+              includes the website and booking system for The Hideaway Resort.
             </p>
           </div>
         </div>
@@ -79,8 +79,8 @@ export const About: React.FC = () => {
               </div>
               <h2 className={styles.mvTitle}>Our Vision</h2>
               <p className={styles.mvText}>
-                To be the trusted technology partner for businesses worldwide, known for excellence,
-                innovation, and lasting partnerships that create meaningful impact.
+                To make reliable, affordable software the normal way small Kenyan businesses run,
+                starting with student hostels.
               </p>
             </div>
           </Card>

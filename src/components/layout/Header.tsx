@@ -7,10 +7,10 @@ import styles from './Header.module.css';
 
 const navItems = [
   { label: 'Home', path: '/' },
-  { label: 'About', path: '/about' },
+  { label: 'UniStay', path: '/unistay' },
   { label: 'Services', path: '/services' },
   { label: 'Portfolio', path: '/portfolio' },
-  { label: 'Why Us', path: '/why-us' },
+  { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },
 ];
 

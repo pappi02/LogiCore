@@ -3,6 +3,8 @@ import { Button } from '../components/atoms/Button';
 import { Icon } from '../components/atoms/Icon';
 import { Card } from '../components/molecules/Card';
 import { Section } from '../components/layout/Section';
+import unistayLogo from '../assets/unistay/unistay-logo-horizontal-light.svg';
+import { UNISTAY_PILOT_MESSAGE, UNISTAY_TAGLINE, unistayFeatures, whatsappLink } from '../data/unistay';
 import styles from './Home.module.css';
 
 export const Home: React.FC = () => {
@@ -47,13 +49,13 @@ export const Home: React.FC = () => {
     },
     {
       title: 'SMEs',
-      description: 'Growing businesses need scalable solutions',
+      description: 'Booking, payment and admin systems for growing businesses',
       icon: '🏢',
     },
     {
-      title: 'Enterprises',
-      description: 'Large-scale corporate digital infrastructure',
-      icon: '🏗️',
+      title: 'Hostel Owners',
+      description: 'Hostel management with UniStay',
+      icon: '🏠',
     },
     {
       title: 'NGOs',
@@ -63,12 +65,12 @@ export const Home: React.FC = () => {
   ];
 
   const features = [
-    '10+ Years Industry Experience',
-    'Trusted by 50+ Clients',
-    'Modern Tech Stack',
-    '24/7 Support',
-    'Scalable Solutions',
-    'Cost-Effective Services',
+    'Hands-on Full-Stack Engineering',
+    'M-Pesa & WhatsApp Integrations',
+    'Products Built for Local Workflows',
+    'Responsive WhatsApp Support',
+    'Real Client Work: The Hideaway Resort',
+    'Clear Fixed Quotes',
   ];
 
   return (
@@ -116,11 +118,12 @@ export const Home: React.FC = () => {
 
           <div className={styles.heroContent}>
             <h1 className={styles.heroTitle}>
-              Modern Technology Solutions for Your Business
+              Software that runs Kenyan businesses
             </h1>
             <p className={styles.heroSubtext}>
-              Digital transformation, web development, consulting, and support - 
-              delivering innovative experiences that drive growth and success.
+              LogiCore Technologies builds and sells business systems with M-Pesa built in.
+              Our flagship product, UniStay, helps private student hostels track beds,
+              collect rent and send reminders without spreadsheets.
             </p>
             <div className={styles.heroActions}>
             <Button
@@ -131,8 +134,8 @@ export const Home: React.FC = () => {
             >
               Talk to Us on WhatsApp
             </Button>
-            <Button variant="secondary" size="lg" href="/services">
-              Explore Services
+            <Button variant="secondary" size="lg" href="/unistay">
+              Meet UniStay
             </Button>
           </div>
           </div>
@@ -146,12 +149,57 @@ export const Home: React.FC = () => {
         </div>
       </Section>
 
+      {/* Product: UniStay */}
+      <Section padding="xl" background="gray" id="unistay">
+        <div className={styles.productWrapper}>
+          <div className={styles.productIntro}>
+            <span className={styles.productEyebrow}>Our product</span>
+            <img src={unistayLogo} alt="UniStay" className={styles.productLogo} />
+            <h2 className={styles.productTitle}>{UNISTAY_TAGLINE}</h2>
+            <p className={styles.productText}>
+              Hostel management for private student hostels in Kenya. Bed-level occupancy,
+              semester billing, M-Pesa on your own paybill, SMS reminders and a monthly
+              rental income (MRI) tax report.
+            </p>
+            <p className={styles.productOffer}>
+              Free pilot for hostels during the January semester.
+            </p>
+            <div className={styles.heroActions}>
+              <Button
+                variant="cta"
+                size="lg"
+                href={whatsappLink(UNISTAY_PILOT_MESSAGE)}
+                icon={<Icon name="whatsapp" size="sm" />}
+              >
+                Join the pilot
+              </Button>
+              <Button variant="primary" size="lg" href="/unistay">
+                See features and pricing
+              </Button>
+            </div>
+          </div>
+          <div className={styles.productFeatures}>
+            {unistayFeatures.slice(0, 4).map((feature) => (
+              <Card key={feature.title} shadow="sm" padding="md">
+                <div className={styles.productFeature}>
+                  <Icon name={feature.icon} size="md" color="var(--color-blue)" />
+                  <div>
+                    <h3 className={styles.productFeatureTitle}>{feature.title}</h3>
+                    <p className={styles.productFeatureText}>{feature.description}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </Section>
+
       {/* Services Snapshot */}
-      <Section padding="xl" background="gray">
+      <Section padding="xl">
         <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Our Services</h2>
+          <h2 className={styles.sectionTitle}>Custom Systems</h2>
           <p className={styles.sectionSubtitle}>
-            Comprehensive digital solutions tailored to your needs
+            Need something UniStay does not cover? We also design and build custom systems.
           </p>
         </div>
         <div className="grid grid-cols-3 gap-6">
@@ -170,11 +218,11 @@ export const Home: React.FC = () => {
       </Section>
 
       {/* Who We Serve */}
-      <Section padding="xl">
+      <Section padding="xl" background="gray">
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>Who We Serve</h2>
           <p className={styles.sectionSubtitle}>
-            Delivering value across all business sizes and sectors
+            Small and growing organisations in Kenya
           </p>
         </div>
         <div className="grid grid-cols-4 gap-6">
@@ -191,11 +239,11 @@ export const Home: React.FC = () => {
       </Section>
 
       {/* Why LogiCore */}
-      <Section padding="xl" background="gray">
+      <Section padding="xl">
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>Why LogiCore Technologies</h2>
           <p className={styles.sectionSubtitle}>
-            Partnership built on trust, innovation, and results
+            A small, hands-on team that builds for the Kenyan market
           </p>
         </div>
         <div className="grid grid-cols-3 gap-4">
@@ -211,10 +259,10 @@ export const Home: React.FC = () => {
       {/* CTA Section */}
       <Section padding="xl" background="navy">
         <div className={styles.ctaSection}>
-          <h2 className={styles.ctaTitle}>Ready to Transform Your Business?</h2>
+          <h2 className={styles.ctaTitle}>Run a student hostel?</h2>
           <p className={styles.ctaText}>
-            Let's discuss how we can help you achieve your digital goals.
-            Our team is ready to bring your vision to life.
+            Book a short UniStay demo and join the free January pilot. Building something else?
+            Tell us what you need and we will reply with a clear scope and quote.
           </p>
           <Button
             variant="cta"
@@ -222,7 +270,7 @@ export const Home: React.FC = () => {
             onClick={handleWhatsAppClick}
             icon={<Icon name="whatsapp" size="sm" />}
           >
-            Start Your Journey on WhatsApp
+            Talk to Us on WhatsApp
           </Button>
         </div>
       </Section>
