@@ -272,7 +272,7 @@ export const UniStay: React.FC = () => {
                   fullWidth
                   iconRight={<ArrowRight />}
                 >
-                  Start with the free pilot
+                  Join the free pilot
                 </Button>
               </div>
             );
