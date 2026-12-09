@@ -52,6 +52,7 @@ export const SEMESTER_DISCOUNT = 0.1;
 const kes = (n: number) => `KES ${n.toLocaleString('en-KE')}`;
 
 export const unistayPlans = [
+  { name: 'Starter hostel', beds: 'Under 30 beds', monthly: 70, perBed: true, highlight: false },
   { name: 'Small hostel', beds: '30 to 60 beds', monthly: 2500, perBed: false, highlight: false },
   { name: 'Growing hostel', beds: '61 to 150 beds', monthly: 5500, perBed: false, highlight: true },
   { name: 'Large hostel', beds: 'Over 150 beds', monthly: 50, perBed: true, highlight: false },
@@ -65,9 +66,9 @@ export const planPrice = (plan: (typeof unistayPlans)[number], cycle: BillingCyc
 
 export const planIncludes = [
   'Rooms, beds and tenants',
-  'M-Pesa on your paybill or till',
+  'M-Pesa on your own paybill',
   'SMS reminders and receipts',
-  'Bill tenants per semester or per month',
+  'Semester or monthly rent',
   'MRI tax report',
   'WhatsApp support',
 ];
