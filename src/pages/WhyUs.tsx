@@ -14,12 +14,12 @@ export const WhyUs: React.FC = () => {
     {
       icon: 'time',
       title: 'Speed with intention',
-      text: 'Lean delivery pods that ship value quickly without compromising maintainability.',
+      text: 'Small releases shipped often, without compromising maintainability.',
     },
     {
       icon: 'team',
-      title: 'Embedded partnership',
-      text: 'We operate as part of your team—shared rituals, transparent reporting, and co-ownership.',
+      title: 'Direct partnership',
+      text: 'You talk to the people building your product, with regular progress updates.',
     },
     {
       icon: 'growth',
@@ -50,7 +50,7 @@ export const WhyUs: React.FC = () => {
           <div>
             <h1 className={styles.heroTitle}>Why teams choose LogiCore.</h1>
             <p className={styles.heroSubtitle}>
-              We combine senior product thinking with disciplined engineering so you can ship faster and sleep better.
+              We build software for how Kenyan businesses really run, and we use it ourselves in our own product, UniStay.
             </p>
           </div>
           <Card padding="lg" shadow="lg">

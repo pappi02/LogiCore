@@ -30,9 +30,9 @@ export const Portfolio: React.FC = () => {
     {
       title: 'UniStay',
       client: 'Student housing',
-      summary: 'Hostel booking system with an admin panel, occupancy reports and double-booking prevention.',
-      outcome: 'Built with Django',
-      tags: ['Booking system', 'Reports'],
+      summary: 'Our own product: hostel management for private student hostels, with semester billing, M-Pesa on the hostel paybill and SMS reminders.',
+      outcome: 'Free pilot open for January',
+      tags: ['SaaS', 'M-Pesa', 'SMS'],
     },
   ];
 
