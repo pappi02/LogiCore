@@ -42,7 +42,7 @@ export const Terms: React.FC = () => {
               <span>Last reviewed: Jan 2, 2026</span>
             </div>
             <div className={styles.ctaRow}>
-              <Button variant="cta" size="md" href="mailto:legal@logicore.tech" icon={<Icon name="mail" size="sm" />}>
+              <Button variant="cta" size="md" href="mailto:logicore.tech1@gmail.com" icon={<Icon name="mail" size="sm" />}>
                 Contact Legal
               </Button>
               <Button variant="secondary" size="md" href="/privacy">
@@ -122,10 +122,10 @@ export const Terms: React.FC = () => {
         <div className={styles.section}>
           <h2 className={styles.sectionTitle} style={{ color: 'var(--color-white)' }}>Need to talk?</h2>
           <p className={styles.sectionText} style={{ color: 'var(--color-gray-200)' }}>
-            Reach legal@logicore.tech for contracts, data processing agreements, or questions about these terms.
+            Reach logicore.tech1@gmail.com for contracts, data processing agreements, or questions about these terms.
           </p>
           <div className={styles.ctaRow}>
-            <Button variant="cta" size="md" href="mailto:legal@logicore.tech" icon={<Icon name="mail" size="sm" />}>
+            <Button variant="cta" size="md" href="mailto:logicore.tech1@gmail.com" icon={<Icon name="mail" size="sm" />}>
               Email Legal
             </Button>
             <Link to="/privacy" className="link">Review Privacy Policy</Link>

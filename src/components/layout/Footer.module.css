@@ -1,193 +1,133 @@
 .footer {
-  background-color: var(--color-navy);
-  color: var(--color-white);
-  padding-top: var(--spacing-16);
-  padding-bottom: var(--spacing-8);
+  position: relative;
+  color: var(--slate-300);
+  background: var(--brand-950);
+  padding-top: clamp(56px, 7vw, 88px);
+  overflow: hidden;
 }
 
-.container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-4);
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 420px;
+  background: radial-gradient(50% 100% at 50% 0%, rgba(37, 99, 235, 0.22), transparent 70%);
+  pointer-events: none;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--spacing-12);
-  margin-bottom: var(--spacing-12);
-}
-
-.column {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-4);
-}
-
-/* Logo */
-.logo {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  margin-bottom: var(--spacing-4);
-  margin-top: var(--spacing-2);
-  flex-shrink: 0;
-}
-
-.logoImage {
-  height: 96px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-  background-color: rgba(255, 255, 255, 0.1);
-  padding: var(--spacing-3);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-default);
-}
-
-.logo:hover .logoImage {
-  background-color: rgba(255, 255, 255, 0.2);
-  transform: scale(1.05);
-}
-
-.logoIcon {
-  font-size: 28px;
-}
-
-.logoText {
-  color: var(--color-white);
-}
-
-.description {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--color-gray-300);
-  margin-bottom: var(--spacing-4);
-}
-
-/* Column Titles */
-.columnTitle {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--color-white);
-  margin-bottom: var(--spacing-2);
-}
-
-/* Links */
-.linkList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-3);
-}
-
-.link {
-  font-size: 16px;
-  color: var(--color-gray-300);
-  text-decoration: none;
-  transition: color var(--transition-default);
-}
-
-.link:hover {
-  color: var(--color-blue);
-}
-
-/* Contact List */
-.contactList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-3);
-}
-
-.contactItem {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  font-size: 16px;
-  color: var(--color-gray-300);
-}
-
-.text {
-  color: var(--color-gray-300);
-}
-
-/* Bottom Bar */
-.bottomBar {
-  padding-top: var(--spacing-8);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+.cta {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(80% 140% at 100% 0%, rgba(14, 165, 233, 0.35), transparent 60%),
+    linear-gradient(135deg, var(--brand-700), var(--brand-800));
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.copyright {
-  font-size: 14px;
-  color: var(--color-gray-300);
-  margin: 0;
+.ctaTitle {
+  color: var(--white);
+  font-size: clamp(1.5rem, 2.4vw + 0.5rem, 2.25rem);
+  margin-bottom: 8px;
 }
 
-.bottomLinks {
-  display: flex;
+.ctaText { color: var(--slate-300); max-width: 520px; }
+
+.ctaActions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+  gap: 40px;
+  padding-block: clamp(48px, 6vw, 72px);
+}
+
+.brand {
+  display: inline-flex;
   align-items: center;
-  gap: var(--spacing-3);
+  gap: 10px;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  margin-bottom: 16px;
 }
 
-.bottomLink {
-  font-size: 14px;
-  color: var(--color-gray-300);
-  text-decoration: none;
-  transition: color var(--transition-default);
+.brand:hover { color: var(--white); }
+.brand img { width: 36px; height: 36px; object-fit: contain; }
+
+.about { font-size: 0.9375rem; max-width: 340px; color: var(--slate-400); }
+
+.colTitle {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 18px;
 }
 
-.bottomLink:hover {
-  color: var(--color-blue);
+.list { display: grid; gap: 12px; }
+
+.link,
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  color: var(--slate-400);
+  word-break: break-word;
 }
 
-.separator {
-  color: var(--color-gray-500);
+.link:hover,
+a.contact:hover { color: var(--white); }
+
+.contact svg { flex-shrink: 0; color: var(--cyan-400); }
+
+.bottom {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-block: 24px 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.875rem;
+  color: var(--slate-500);
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--spacing-8);
-  }
+.bottomLinks { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+.bottomLinks a { color: var(--slate-400); }
+.bottomLinks a:hover { color: var(--white); }
+
+.credits summary { cursor: pointer; color: var(--slate-400); list-style: none; }
+.credits summary::-webkit-details-marker { display: none; }
+.credits summary:hover { color: var(--white); }
+
+.creditList {
+  margin-top: 8px;
+  max-width: 520px;
+  font-size: 0.8125rem;
+  line-height: 1.7;
 }
 
-@media (max-width: 640px) {
-  .footer {
-    padding-top: var(--spacing-12);
-  }
+.creditList a { display: inline-flex; align-items: center; gap: 2px; }
 
-  .logoImage {
-    height: 64px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-8);
-  }
-
-  .column {
-    gap: var(--spacing-3);
-  }
-
-  .bottomBar {
-    flex-direction: column;
-    align-items: center;
-    gap: var(--spacing-4);
-    text-align: center;
-  }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .brandCol { grid-column: 1 / -1; }
 }
 
-@media (max-width: 480px) {
-  .logoImage {
-    height: 56px;
-  }
+@media (max-width: 520px) {
+  .grid { grid-template-columns: 1fr; gap: 32px; }
+  .ctaActions { width: 100%; }
+  .ctaActions > * { flex: 1 1 100%; }
 }

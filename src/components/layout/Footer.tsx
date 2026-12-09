@@ -1,116 +1,125 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Button } from '../atoms/Button';
-import { Icon } from '../atoms/Icon';
-import logoImage from '../../assets/logos/LogiCore_Technologies_logo-no bg.png';
+import { WhatsAppIcon } from '../atoms/WhatsAppIcon';
+import { CONTACT, GENERAL_MESSAGE, PHOTOS, whatsappLink } from '../../data/site';
+import logoMark from '../../assets/logos/logicore-mark.png';
 import styles from './Footer.module.css';
 
+const columns = [
+  {
+    title: 'Product',
+    links: [
+      { label: 'UniStay overview', to: '/unistay' },
+      { label: 'Features', to: '/unistay#features' },
+      { label: 'Pricing', to: '/unistay#pricing' },
+      { label: 'Free January pilot', to: '/unistay#pilot' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'Custom systems', to: '/services' },
+      { label: 'Client work', to: '/portfolio' },
+      { label: 'About', to: '/about' },
+      { label: 'Contact', to: '/contact' },
+    ],
+  },
+];
+
 export const Footer: React.FC = () => {
-  const handleWhatsAppClick = () => {
-    const message = encodeURIComponent('Hello! I would like to learn more about LogiCore Technologies services.');
-    window.open(`https://wa.me/254790010567?text=${message}`, '_blank');
-  };
-
-  const quickLinks = [
-    { label: 'Home', path: '/' },
-    { label: 'About Us', path: '/about' },
-    { label: 'Services', path: '/services' },
-    { label: 'Portfolio', path: '/portfolio' },
-    { label: 'Why Us', path: '/why-us' },
-  ];
-
-  const products = [
-    { label: 'UniStay: hostel management', path: '/unistay' },
-    { label: 'Custom systems', path: '/services' },
-  ];
+  const year = new Date().getFullYear();
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.container}>
-        <div className={styles.grid}>
-          {/* Company Info */}
-          <div className={styles.column}>
-            <div className={styles.logo}>
-              <img src={logoImage} alt="LogiCore Technologies" className={styles.logoImage} />
-            </div>
-            <p className={styles.description}>
-              LogiCore Technologies builds business software for Kenya, with M-Pesa built in. Makers of UniStay, hostel management for student hostels.
+      <div className="container">
+        <div className={styles.cta}>
+          <div>
+            <h2 className={styles.ctaTitle}>Have a hostel, or a system in mind?</h2>
+            <p className={styles.ctaText}>
+              Book a UniStay demo or tell us what you need. We reply on WhatsApp with next steps.
             </p>
-            <Button
-              variant="cta"
-              size="md"
-              onClick={handleWhatsAppClick}
-              icon={<Icon name="whatsapp" size="sm" />}
-            >
-              Chat on WhatsApp
+          </div>
+          <div className={styles.ctaActions}>
+            <Button href="/unistay#pilot" variant="light" size="lg" iconRight={<ArrowRight />}>
+              Book a demo
+            </Button>
+            <Button href={whatsappLink(GENERAL_MESSAGE)} variant="outlineLight" size="lg" icon={<WhatsAppIcon />}>
+              WhatsApp us
             </Button>
           </div>
+        </div>
 
-          {/* Quick Links */}
-          <div className={styles.column}>
-            <h4 className={styles.columnTitle}>Quick Links</h4>
-            <ul className={styles.linkList}>
-              {quickLinks.map((link) => (
-                <li key={link.path}>
-                  <Link to={link.path} className={styles.link}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        <div className={styles.grid}>
+          <div className={styles.brandCol}>
+            <Link to="/" className={styles.brand}>
+              <img src={logoMark} alt="" width={36} height={36} />
+              <span>LogiCore Technologies</span>
+            </Link>
+            <p className={styles.about}>
+              A Nairobi software studio building business systems for Kenya, with M-Pesa, SMS and WhatsApp built in.
+              Makers of UniStay.
+            </p>
           </div>
 
-          {/* Services */}
-          <div className={styles.column}>
-            <h4 className={styles.columnTitle}>Products</h4>
-            <ul className={styles.linkList}>
-              {products.map((link) => (
-                <li key={link.path}>
-                  <Link to={link.path} className={styles.link}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h3 className={styles.colTitle}>{col.title}</h3>
+              <ul className={styles.list}>
+                {col.links.map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to} className={styles.link}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
-          {/* Contact */}
-          <div className={styles.column}>
-            <h4 className={styles.columnTitle}>Contact</h4>
-            <ul className={styles.contactList}>
-              <li className={styles.contactItem}>
-                <Icon name="mail" size="sm" />
-                <a href="mailto:logicore.tech1@gmail.com" className={styles.link}>
-                  logicore.tech1@gmail.com
+          <div>
+            <h3 className={styles.colTitle}>Get in touch</h3>
+            <ul className={styles.list}>
+              <li>
+                <a href={`mailto:${CONTACT.email}`} className={styles.contact}>
+                  <Mail size={16} /> {CONTACT.email}
                 </a>
               </li>
-              <li className={styles.contactItem}>
-                <Icon name="phone" size="sm" />
-                <a href="tel:+254790010567" className={styles.link}>
-                  +254 790 010567
+              <li>
+                <a href={CONTACT.phoneHref} className={styles.contact}>
+                  <Phone size={16} /> {CONTACT.phoneDisplay}
                 </a>
               </li>
-              <li className={styles.contactItem}>
-                <Icon name="location" size="sm" />
-                <span className={styles.text}>Kenya</span>
+              <li>
+                <span className={styles.contact}>
+                  <MapPin size={16} /> {CONTACT.location}
+                </span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className={styles.bottomBar}>
-          <p className={styles.copyright}>
-            © {new Date().getFullYear()} LogiCore Technologies. All rights reserved.
-          </p>
+        <div className={styles.bottom}>
+          <p>© {year} LogiCore Technologies. All rights reserved.</p>
           <div className={styles.bottomLinks}>
-            <Link to="/privacy" className={styles.bottomLink}>
-              Privacy Policy
-            </Link>
-            <span className={styles.separator}>•</span>
-            <Link to="/terms" className={styles.bottomLink}>
-              Terms of Service
-            </Link>
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
+            <details className={styles.credits}>
+              <summary>Photo credits</summary>
+              <div className={styles.creditList}>
+                Photos from Unsplash by{' '}
+                {Object.values(PHOTOS).map((p, i, arr) => (
+                  <React.Fragment key={p.id}>
+                    <a href={p.page} target="_blank" rel="noopener noreferrer">
+                      {p.credit}
+                      <ArrowUpRight size={11} />
+                    </a>
+                    {i < arr.length - 1 ? ', ' : '.'}
+                  </React.Fragment>
+                ))}
+              </div>
+            </details>
           </div>
         </div>
       </div>

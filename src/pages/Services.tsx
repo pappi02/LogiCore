@@ -1,194 +1,154 @@
 import React from 'react';
+import {
+  ArrowRight,
+  Bot,
+  CheckCircle2,
+  Code2,
+  LayoutDashboard,
+  MessageSquareText,
+  Search,
+  Smartphone,
+  Wallet,
+} from 'lucide-react';
+import { Button } from '../components/atoms/Button';
+import { WhatsAppIcon } from '../components/atoms/WhatsAppIcon';
+import { PageHero } from '../components/layout/PageHero';
 import { Section } from '../components/layout/Section';
-import { Card } from '../components/molecules/Card';
-import { Icon } from '../components/atoms/Icon';
+import { SectionHeader } from '../components/ui/SectionHeader';
+import { Photo } from '../components/ui/Photo';
+import { GENERAL_MESSAGE, PHOTOS, whatsappLink } from '../data/site';
+import b from '../styles/blocks.module.css';
 import styles from './Services.module.css';
 
-export const Services: React.FC = () => {
-  const coreServices = [
-    {
-      icon: 'code',
-      title: 'Web Platforms',
-      description: 'Composable web apps, portals, and headless CMS experiences built for speed and scalability.',
-    },
-    {
-      icon: 'mobile',
-      title: 'Mobile Products',
-      description: 'Native-quality mobile apps with seamless performance across iOS and Android ecosystems.',
-    },
-    {
-      icon: 'cloud',
-      title: 'Cloud & DevOps',
-      description: 'Cloud architecture, CI/CD, observability, and zero-downtime delivery pipelines.',
-    },
-    {
-      icon: 'design',
-      title: 'Product Design',
-      description: 'Research-backed UX, UI systems, and prototypes that move from idea to launch faster.',
-    },
-    {
-      icon: 'consulting',
-      title: 'Digital Strategy',
-      description: 'Roadmaps, technology selection, and delivery playbooks aligned to business outcomes.',
-    },
-    {
-      icon: 'security',
-      title: 'Security & Compliance',
-      description: 'Secure-by-design builds with compliance guidance and proactive risk mitigation.',
-    },
-    {
-      icon: 'sparkles',
-      title: 'AI-Driven Digital Solutions',
-      description: 'Practical, task-focused AI integrated into business systems to enhance efficiency, decision-making, and user engagement.',
-      details: {
-        overview: 'LogiCore implements AI responsibly—as an intelligent assistive layer within digital platforms—not as uncontrolled automation.',
-        coverage: [
-          'AI-assisted business process automation',
-          'Intelligent conversational interfaces and support systems',
-          'AI-enhanced analytics dashboards and reporting',
-          'Predictive data analysis and actionable insights',
-          'AI feasibility studies and integration strategy',
-        ],
-        problems: [
-          'Manual and repetitive operational workflows',
-          'Slow or delayed information access and retrieval',
-          'Data overload without actionable intelligence',
-          'Limited decision support for business stakeholders',
-          'Poor user experience in digital interactions',
-        ],
-      },
-    },
-    {
-      icon: 'automation',
-      title: 'Business Process Automation',
-      description: 'End-to-end workflow automation that eliminates manual handoffs, reduces errors, and accelerates business operations.',
-      details: {
-        overview: 'LogiCore designs and deploys intelligent automation solutions that connect disparate systems, streamline workflows, and enable your teams to focus on high-value work—not repetitive tasks.',
-        coverage: [
-          'Workflow orchestration and process design',
-          'Legacy system integration and data synchronization',
-          'RPA (Robotic Process Automation) implementation',
-          'Document processing and intelligent capture',
-          'Multi-system API integration and middleware solutions',
-          'Automation monitoring, auditing, and compliance tracking',
-        ],
-        problems: [
-          'Manual data entry and redundant operational workflows',
-          'System silos preventing seamless information flow',
-          'High error rates from human-dependent processes',
-          'Delayed cycle times impacting productivity',
-          'Inability to scale operations without increasing headcount',
-          'Compliance and audit trail gaps in critical processes',
-        ],
-      },
-    },
-  ];
+const services = [
+  {
+    icon: Code2,
+    title: 'Websites and web apps',
+    text: 'Fast, mobile-first websites and web apps with bookings, accounts and an admin area your team can run.',
+    points: ['Booking and enquiry flows', 'Admin dashboards', 'SEO and structured data'],
+  },
+  {
+    icon: Wallet,
+    title: 'M-Pesa integrations',
+    text: 'Daraja STK push, C2B paybill and till integrations with automatic reconciliation to orders or tenants.',
+    points: ['STK push checkout', 'Paybill and till confirmations', 'Payment matching and receipts'],
+  },
+  {
+    icon: MessageSquareText,
+    title: 'SMS and WhatsApp',
+    text: 'Reminders, receipts and ordering over SMS and WhatsApp, the channels your customers already use.',
+    points: ['Scheduled reminders', 'Order links on WhatsApp', 'Receipts and notifications'],
+  },
+  {
+    icon: LayoutDashboard,
+    title: 'Internal tools',
+    text: 'Replace spreadsheets with simple systems for bookings, stock, staff, rent or members.',
+    points: ['Role-based access', 'Reports and exports', 'Audit trail of changes'],
+  },
+  {
+    icon: Bot,
+    title: 'AI assistants',
+    text: 'Practical AI where it helps, like a concierge that answers guest questions from your own content.',
+    points: ['Answers from your own data', 'Read-only by design', 'Hand-off to a person'],
+  },
+  {
+    icon: Smartphone,
+    title: 'Support and changes',
+    text: 'Hosting, monitoring, backups and small changes after launch, handled over WhatsApp.',
+    points: ['Hosting and domains', 'Backups', 'Monthly or per-change support'],
+  },
+];
 
-  const delivery = [
-    {
-      step: '01',
-      title: 'Discovery Sprints',
-      text: 'We capture goals, constraints, and success metrics to build a clear delivery blueprint.',
-    },
-    {
-      step: '02',
-      title: 'Design & Validate',
-      text: 'UX flows, prototypes, and architecture decisions validated with stakeholders early.',
-    },
-    {
-      step: '03',
-      title: 'Build & Iterate',
-      text: 'Agile delivery with quality gates, performance budgets, and transparent reporting.',
-    },
-    {
-      step: '04',
-      title: 'Launch & Grow',
-      text: 'Production readiness, handover, and continuous optimization after go-live.',
-    },
-  ];
+const process = [
+  { title: 'Discover', text: 'A short call to understand the business, the users and what slows them down today.' },
+  { title: 'Scope and quote', text: 'A written scope with a fixed price and timeline, agreed before work starts.' },
+  { title: 'Design and build', text: 'Clickable previews as we go, so you see progress every week.' },
+  { title: 'Launch and support', text: 'Deployment, handover and training, with support on WhatsApp after launch.' },
+];
 
-  const capabilities = ['React & TypeScript', 'React Native', 'Node.js & APIs', 'AWS & Azure', 'CI/CD & IaC', 'Design Systems', 'Analytics & Experimentation', 'QA Automation'];
+const stack = ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Django', 'Node.js', 'PostgreSQL', 'Prisma', 'M-Pesa Daraja', 'Vercel', 'Render'];
 
-  return (
-    <div className={styles.page}>
-      <Section padding="xl" background="gradient">
-        <div className={styles.hero}>
-          <div>
-            <span className={styles.pill}>LogiCore Services</span>
-            <h1 className={styles.heroTitle}>Build smarter digital products with LogiCore.</h1>
-            <p className={styles.heroSubtitle}>
-              From discovery to scale, LogiCore Technologies delivers cloud-native platforms, mobile products,
-              and experience-led interfaces that keep your roadmap moving.
-            </p>
+export const Services: React.FC = () => (
+  <div>
+    <PageHero
+      eyebrow={<span style={{ paddingLeft: 6 }}>Custom systems</span>}
+      title="Web systems built around how your business actually runs."
+      subtitle="We design and build websites, payment flows and internal tools for Kenyan businesses, with M-Pesa, SMS and WhatsApp built in from day one."
+      actions={
+        <>
+          <Button href={whatsappLink(GENERAL_MESSAGE)} size="lg" variant="cta" icon={<WhatsAppIcon />}>
+            Describe your project
+          </Button>
+          <Button href="/portfolio" size="lg" variant="outlineLight" iconRight={<ArrowRight />}>
+            See our work
+          </Button>
+        </>
+      }
+    />
+
+    <Section padding="xl">
+      <SectionHeader
+        eyebrow="What we build"
+        title="Services"
+        subtitle="Every project is scoped and quoted up front, and you own the code and accounts at the end."
+      />
+      <div className={styles.grid}>
+        {services.map(({ icon: ServiceIcon, title, text, points }) => (
+          <article key={title} className={styles.card}>
+            <span className={b.iconTile}>
+              <ServiceIcon size={20} strokeWidth={1.75} />
+            </span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <ul className={`${b.checklist} ${styles.points}`}>
+              {points.map((point) => (
+                <li key={point}>
+                  <CheckCircle2 size={16} /> {point}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    <Section padding="xl" background="gray">
+      <div className={b.split}>
+        <Photo photo={PHOTOS.phoneOwner} width={720} ratio="4 / 5" />
+        <div>
+          <SectionHeader
+            eyebrow="How we work"
+            title="Clear steps, no surprises"
+            subtitle="You always know what is being built, what it costs and when it ships."
+          />
+          <div className={b.steps} style={{ '--cols': 2 } as React.CSSProperties}>
+            {process.map((step) => (
+              <div key={step.title} className={b.step}>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            ))}
           </div>
-          <Card padding="lg" shadow="lg">
-            <div className={styles.ctaCard}>
-              <Icon name="rocket" size="xl" color="var(--color-blue)" />
-              <h3>Have a project in mind?</h3>
-              <p>Message us on WhatsApp with what you need and get a clear scope and quote.</p>
-            </div>
-          </Card>
         </div>
-      </Section>
+      </div>
+    </Section>
 
-      <Section padding="xl">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>What we ship</h2>
-          <p className={styles.sectionSubtitle}>
-            Cross-functional teams delivering resilient software with measurable business impact.
-          </p>
+    <Section padding="lg">
+      <div className={styles.stackRow}>
+        <div>
+          <span className="eyebrow">
+            <Search size={14} /> Tools we use
+          </span>
+          <h2 className={styles.stackTitle}>A modern, proven stack</h2>
         </div>
-        <div className={styles.servicesGrid}>
-          {coreServices.map((service) => (
-            <Card key={service.title} padding="lg" hoverable shadow="md">
-              <div className={styles.serviceCard}>
-                <div className={styles.serviceIcon}>
-                  <Icon name={service.icon} size="lg" />
-                </div>
-                <h3 className={styles.serviceTitle}>{service.title}</h3>
-                <p className={styles.serviceDescription}>{service.description}</p>
-              </div>
-            </Card>
+        <div className={b.chips}>
+          {stack.map((tech) => (
+            <span key={tech} className={`${b.chip} ${styles.stackChip}`}>
+              {tech}
+            </span>
           ))}
         </div>
-      </Section>
-
-      <Section padding="xl" background="gray">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>How we deliver</h2>
-          <p className={styles.sectionSubtitle}>
-            Transparent, iterative, and data-backed delivery to keep stakeholders aligned.
-          </p>
-        </div>
-        <div className={styles.processList}>
-          {delivery.map((item) => (
-            <Card key={item.step} padding="lg" shadow="sm" bordered>
-              <div className={styles.processCard}>
-                <span className={styles.processStep}>
-                  <Icon name="check" size="sm" />
-                  {item.step}
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      <Section padding="xl">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Technical toolkit</h2>
-          <p className={styles.sectionSubtitle}>
-            Proven stack choices that balance velocity, stability, and maintainability.
-          </p>
-        </div>
-        <div className={styles.badges}>
-          {capabilities.map((capability) => (
-            <span key={capability} className={styles.badge}>{capability}</span>
-          ))}
-        </div>
-      </Section>
-    </div>
-  );
-};
+      </div>
+    </Section>
+  </div>
+);

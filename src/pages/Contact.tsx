@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import emailjs from '@emailjs/browser';
+import { ArrowUpRight, CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { Section } from '../components/layout/Section';
-import { Card } from '../components/molecules/Card';
+import { PageHero } from '../components/layout/PageHero';
 import { Button } from '../components/atoms/Button';
-import { Icon } from '../components/atoms/Icon';
+import { WhatsAppIcon } from '../components/atoms/WhatsAppIcon';
+import { CONTACT, GENERAL_MESSAGE, whatsappLink } from '../data/site';
+import { UNISTAY_PILOT_MESSAGE } from '../data/unistay';
 import styles from './Contact.module.css';
 
-const COMPANY_EMAIL = 'logicore.tech1@gmail.com';
+const COMPANY_EMAIL = CONTACT.email;
+const TOPICS = ['UniStay demo or pilot', 'Custom system or website', 'Support for an existing project', 'Something else'];
 const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || '';
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
 const EMAILJS_AUTOREPLY_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID || '';
@@ -23,6 +27,7 @@ export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    topic: TOPICS[0],
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -34,11 +39,6 @@ export const Contact: React.FC = () => {
     const timeout = window.setTimeout(() => setShowSuccessModal(false), 10000);
     return () => window.clearTimeout(timeout);
   }, [showSuccessModal]);
-
-  const handleWhatsAppClick = () => {
-    const message = encodeURIComponent('Hello! I would like to learn more about LogiCore Technologies services.');
-    window.open(`https://wa.me/254790010567?text=${message}`, '_blank');
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,7 +58,7 @@ export const Contact: React.FC = () => {
     const templateParams = {
       from_name: formData.name,
       reply_to: formData.email,
-      message: formData.message,
+      message: `[${formData.topic}]\n\n${formData.message}`,
       to_email: COMPANY_EMAIL,
       subject,
       timestamp,
@@ -91,7 +91,7 @@ export const Contact: React.FC = () => {
 
       setLastSubmission(submissionPreview);
       setShowSuccessModal(true);
-      setFormData({ name: '', email: '', message: '' });
+      setFormData({ name: '', email: '', topic: TOPICS[0], message: '' });
     } catch (error) {
       console.error('Email send failed', error);
       alert('We could not send your message. Please try again in a moment.');
@@ -104,181 +104,140 @@ export const Contact: React.FC = () => {
     setShowSuccessModal(false);
   };
 
-  const contactMethods = [
+  const channels = [
     {
-      icon: 'whatsapp',
+      icon: <WhatsAppIcon size={20} />,
       title: 'WhatsApp',
-      description: 'Instant messaging for quick responses',
-      action: 'Chat Now',
-      onClick: handleWhatsAppClick,
-      color: 'var(--color-whatsapp)',
+      text: 'Fastest reply. Send a message any time.',
+      href: whatsappLink(GENERAL_MESSAGE),
+      label: 'Open chat',
+      tone: styles.whatsapp,
     },
     {
-      icon: 'mail',
-      title: 'Email',
-      description: COMPANY_EMAIL,
-      action: 'Send Email',
-      onClick: () => window.location.href = `mailto:${COMPANY_EMAIL}`,
-      color: 'var(--color-blue)',
-    },
-    {
-      icon: 'phone',
+      icon: <Phone size={20} />,
       title: 'Phone',
-      description: '+254 790 010567',
-      action: 'Call Us',
-      onClick: () => window.location.href = 'tel:+254790010567',
-      color: 'var(--color-teal)',
+      text: CONTACT.phoneDisplay,
+      href: CONTACT.phoneHref,
+      label: 'Call us',
+      tone: '',
+    },
+    {
+      icon: <Mail size={20} />,
+      title: 'Email',
+      text: COMPANY_EMAIL,
+      href: `mailto:${COMPANY_EMAIL}`,
+      label: 'Send email',
+      tone: '',
     },
   ];
 
   return (
-    <div className={styles.contact}>
-      {/* Hero Section */}
-      <Section padding="xl" background="gradient">
-        <div className={styles.hero}>
-          <h1 className={styles.heroTitle}>Get in Touch</h1>
-          <p className={styles.heroSubtitle}>
-            Let's discuss how we can help transform your digital presence
-          </p>
-        </div>
-      </Section>
+    <div>
+      <PageHero
+        eyebrow={<span style={{ paddingLeft: 6 }}>Contact</span>}
+        title="Let's talk about your hostel or your next system."
+        subtitle="Tell us what you need. We reply within one working day, usually much sooner on WhatsApp."
+      />
 
-      {/* Contact Methods */}
-      <Section padding="lg">
-        <div className="grid grid-cols-3 gap-6">
-          {contactMethods.map((method) => (
-            <Card key={method.title} hoverable padding="lg" shadow="md">
-              <div className={styles.contactMethod}>
-                <div className={styles.methodIcon} style={{ color: method.color }}>
-                  <Icon name={method.icon} size="xl" />
-                </div>
-                <h3 className={styles.methodTitle}>{method.title}</h3>
-                <p className={styles.methodDescription}>{method.description}</p>
-                <Button
-                  variant="secondary"
-                  size="md"
-                  onClick={method.onClick}
+      <Section padding="xl">
+        <div className={styles.layout}>
+          <aside className={styles.aside}>
+            <div className={styles.channels}>
+              {channels.map((c) => (
+                <a
+                  key={c.title}
+                  href={c.href}
+                  className={`${styles.channel} ${c.tone}`}
+                  {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >
-                  {method.action}
-                </Button>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </Section>
+                  <span className={styles.channelIcon}>{c.icon}</span>
+                  <span className={styles.channelBody}>
+                    <strong>{c.title}</strong>
+                    <span>{c.text}</span>
+                  </span>
+                  <ArrowUpRight size={18} className={styles.channelArrow} aria-label={c.label} />
+                </a>
+              ))}
+            </div>
 
-      {/* Contact Form & Info */}
-      <Section padding="xl" background="gray">
-        <div className="grid grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <div className={styles.formSection}>
-            <h2 className={styles.sectionTitle}>Send Us a Message</h2>
-            <p className={styles.sectionSubtitle}>
-              Fill out the form below and we'll get back to you soon.
-            </p>
-            <form onSubmit={handleSubmit} className={styles.form}>
-              <div className={styles.formGroup}>
-                <label htmlFor="name" className={styles.label}>
-                  Name *
-                </label>
+            <div className={styles.meta}>
+              <p>
+                <MapPin size={16} /> {CONTACT.location}
+              </p>
+              <p>
+                <Clock size={16} /> Replies within one working day
+              </p>
+            </div>
+
+            <div className={styles.pilotBox}>
+              <strong>Running a student hostel?</strong>
+              <p>Ask for a UniStay demo and join the free January pilot.</p>
+              <Button href={whatsappLink(UNISTAY_PILOT_MESSAGE)} variant="cta" size="sm" icon={<WhatsAppIcon />}>
+                Request a demo
+              </Button>
+            </div>
+          </aside>
+
+          <form onSubmit={handleSubmit} className={styles.form}>
+            <h2 className={styles.formTitle}>Send us a message</h2>
+            <div className={styles.row}>
+              <label className={styles.field}>
+                <span>Name</span>
                 <input
                   type="text"
-                  id="name"
-                  className={styles.input}
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
+                  autoComplete="name"
                   placeholder="Your full name"
                 />
-              </div>
-              <div className={styles.formGroup}>
-                <label htmlFor="email" className={styles.label}>
-                  Email *
-                </label>
+              </label>
+              <label className={styles.field}>
+                <span>Email</span>
                 <input
                   type="email"
-                  id="email"
-                  className={styles.input}
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
-                  placeholder="your@email.com"
+                  autoComplete="email"
+                  placeholder="you@example.com"
                 />
-              </div>
-              <div className={styles.formGroup}>
-                <label htmlFor="message" className={styles.label}>
-                  Message *
-                </label>
-                <textarea
-                  id="message"
-                  className={styles.textarea}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  required
-                  placeholder="Tell us about your project..."
-                  rows={6}
-                />
-              </div>
-              <Button
-                type="submit"
-                variant="primary"
-                size="lg"
-                loading={isSubmitting}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
-              </Button>
-            </form>
-          </div>
-
-          {/* Contact Information */}
-          <div className={styles.infoSection}>
-            <h2 className={styles.sectionTitle}>Contact Information</h2>
-            <div className={styles.infoList}>
-              <div className={styles.infoItem}>
-                <Icon name="location" size="lg" color="var(--color-blue)" />
-                <div>
-                  <h4>Location</h4>
-                  <p>Kenya</p>
-                </div>
-              </div>
-              <div className={styles.infoItem}>
-                <Icon name="mail" size="lg" color="var(--color-blue)" />
-                <div>
-                  <h4>Email</h4>
-                    <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>
-                </div>
-              </div>
-              <div className={styles.infoItem}>
-                <Icon name="phone" size="lg" color="var(--color-blue)" />
-                <div>
-                  <h4>Phone</h4>
-                    <a href="tel:+254790010567">+254 790 010567</a>
-                </div>
-              </div>
-              <div className={styles.infoItem}>
-                <Icon name="whatsapp" size="lg" color="var(--color-whatsapp)" />
-                <div>
-                  <h4>WhatsApp</h4>
-                  <p>The fastest way to reach us</p>
-                  <Button
-                    variant="cta"
-                    size="md"
-                    onClick={handleWhatsAppClick}
-                    className={styles.whatsappBtn}
-                  >
-                    Chat Now
-                  </Button>
-                </div>
-              </div>
+              </label>
             </div>
-            <div className={styles.businessHours}>
-              <h4>Business Hours</h4>
-              <p>We reply to messages within one working day.</p>
-            </div>
-          </div>
+            <fieldset className={styles.topics}>
+              <legend>What is it about?</legend>
+              <div className={styles.topicList}>
+                {TOPICS.map((topic) => (
+                  <label key={topic} className={`${styles.topic} ${formData.topic === topic ? styles.topicActive : ''}`}>
+                    <input
+                      type="radio"
+                      name="topic"
+                      value={topic}
+                      checked={formData.topic === topic}
+                      onChange={() => setFormData({ ...formData, topic })}
+                    />
+                    {topic}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <label className={styles.field}>
+              <span>Message</span>
+              <textarea
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                required
+                rows={6}
+                placeholder="For a hostel: name, location and number of beds. For a project: what you want built."
+              />
+            </label>
+            <Button type="submit" size="lg" loading={isSubmitting} disabled={isSubmitting}>
+              {isSubmitting ? 'Sending...' : 'Send message'}
+            </Button>
+          </form>
         </div>
       </Section>
+
       {showSuccessModal && lastSubmission && (
         <div
           className={styles.modalOverlay}
@@ -289,37 +248,17 @@ export const Contact: React.FC = () => {
           onClick={handleModalClose}
         >
           <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.modalIcon}>
-              <Icon name="check" size="lg" />
-            </div>
-            <h3 id="success-title">Message sent successfully</h3>
-            <p id="success-description" className={styles.modalText}>
-              {lastSubmission.name ? `Thanks, ${lastSubmission.name}!` : 'Thank you!'} We got your note and will follow up soon.
+            <span className={styles.modalIcon}>
+              <CheckCircle2 size={28} />
+            </span>
+            <h3 id="success-title">Message sent</h3>
+            <p id="success-description">
+              {lastSubmission.name ? `Thanks, ${lastSubmission.name}.` : 'Thank you.'} We will reply to{' '}
+              <strong>{lastSubmission.email || COMPANY_EMAIL}</strong> within one working day.
             </p>
-            <div className={styles.modalChip}>
-              <span>We will reach you at</span>
-              <strong>{lastSubmission.email || COMPANY_EMAIL}</strong>
-            </div>
-            <div className={styles.statusList}>
-              <div className={`${styles.statusItem} ${styles.statusSuccess}`}>
-                <div className={styles.statusLeft}>
-                  <span className={styles.statusDot} />
-                  <div>
-                    <p className={styles.statusTitle}>Message sent</p>
-                    <span className={styles.statusHint}>Delivered to our inbox</span>
-                  </div>
-                </div>
-                <div className={styles.statusBadge}>
-                  <Icon name="check" size="sm" />
-                  <span>Completed</span>
-                </div>
-              </div>
-            </div>
-            <div className={styles.modalActions}>
-              <Button variant="primary" size="md" onClick={handleModalClose}>
-                OK
-              </Button>
-            </div>
+            <Button size="md" onClick={handleModalClose}>
+              Done
+            </Button>
           </div>
         </div>
       )}

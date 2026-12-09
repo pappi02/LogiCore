@@ -1,0 +1,154 @@
+/* The mock shows the UniStay product UI, so it uses UniStay's own product colours. */
+.window {
+  --us-teal: #0b6e69;
+  --us-amber: #f4a62a;
+  --us-ink: #10201f;
+  --us-sand: #faf6ef;
+  width: 100%;
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--us-ink);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--slate-50);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--slate-300); }
+
+.url {
+  flex: 1;
+  font-size: 12px;
+  color: var(--slate-500);
+}
+
+.sample {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-500);
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-full);
+  padding: 2px 8px;
+}
+
+.body { padding: 18px; display: grid; gap: 14px; background: var(--us-sand); }
+
+.topRow { display: flex; align-items: center; gap: 10px; }
+.mark { width: 32px; height: 32px; border-radius: 8px; }
+.hostel { display: block; font-size: 14px; }
+.term { font-size: 12px; color: var(--slate-500); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+.stat {
+  background: var(--white);
+  border: 1px solid #ebe5da;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.statLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--slate-500);
+}
+
+.statLabel svg { color: var(--us-teal); }
+
+.statValue {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 10px; }
+
+.panel {
+  background: var(--white);
+  border: 1px solid #ebe5da;
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.panelTitle { font-size: 12px; font-weight: 600; }
+
+.rooms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+.room {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f6f3ee;
+}
+
+.beds { display: flex; gap: 4px; }
+.beds i,
+.legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+.paid { background: var(--us-teal); }
+.due { background: var(--us-amber); }
+.free { background: transparent; border: 1.5px dashed #b8b0a3; }
+
+.legend { display: flex; gap: 12px; font-size: 11px; color: var(--slate-500); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+.payments { display: grid; gap: 8px; }
+
+.payments li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0ebe3;
+}
+
+.payments li:last-child { border-bottom: none; padding-bottom: 0; }
+.payments strong { display: block; font-size: 13px; }
+.payments span { font-size: 11px; color: var(--slate-500); }
+
+.payments em {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--us-teal);
+  background: rgba(11, 110, 105, 0.08);
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+}
+
+.compact .split { grid-template-columns: 1fr; }
+
+@media (max-width: 520px) {
+  .split { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .statValue { font-size: 16px; }
+}

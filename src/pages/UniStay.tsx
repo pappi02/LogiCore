@@ -1,181 +1,273 @@
 import React from 'react';
-import { Section } from '../components/layout/Section';
-import { Card } from '../components/molecules/Card';
+import {
+  ArrowRight,
+  BellRing,
+  Check,
+  CheckCircle2,
+  ClipboardList,
+  Phone,
+  ReceiptText,
+  Smartphone,
+} from 'lucide-react';
 import { Button } from '../components/atoms/Button';
-import { Icon } from '../components/atoms/Icon';
-import unistayLogo from '../assets/unistay/unistay-logo-horizontal-light.svg';
+import { WhatsAppIcon } from '../components/atoms/WhatsAppIcon';
+import { PageHero } from '../components/layout/PageHero';
+import { Section } from '../components/layout/Section';
+import { SectionHeader } from '../components/ui/SectionHeader';
+import { Photo } from '../components/ui/Photo';
+import { UniStayMock } from '../components/ui/UniStayMock';
+import { Faq } from '../components/ui/Faq';
+import { CONTACT, PHOTOS } from '../data/site';
 import {
   UNISTAY_PILOT_MESSAGE,
   UNISTAY_SETUP_FEE,
   UNISTAY_TAGLINE,
+  planIncludes,
+  unistayFaqs,
   unistayFeatures,
   unistayPlans,
   whatsappLink,
 } from '../data/unistay';
+import unistayLogo from '../assets/unistay/unistay-logo-horizontal-light.svg';
+import b from '../styles/blocks.module.css';
 import styles from './UniStay.module.css';
+
+const pains = [
+  'Cross-checking M-Pesa messages against a notebook to see who has paid',
+  'Calling students one by one about balances every month',
+  'Not knowing exactly which beds are free when a parent calls',
+  'Rebuilding rental income figures by hand for KRA',
+];
+
+const flow = [
+  {
+    icon: Smartphone,
+    title: 'Student pays your paybill',
+    text: 'Tenants pay rent with M-Pesa to your own paybill or till, using their room as the account number.',
+  },
+  {
+    icon: ReceiptText,
+    title: 'UniStay matches the payment',
+    text: 'The confirmation is matched to the right bed and the balance updates. The tenant gets an SMS receipt.',
+  },
+  {
+    icon: BellRing,
+    title: 'Reminders go out on time',
+    text: 'Anyone with a balance gets a polite SMS before and after the due date. No phone calls needed.',
+  },
+  {
+    icon: ClipboardList,
+    title: 'Reports are ready',
+    text: 'Occupancy, arrears and your monthly rental income summary are one click away.',
+  },
+];
+
+const setup = [
+  { title: 'Short call or visit', text: 'We look at how you run the hostel today: rooms, rent cycle, paybill and who collects.' },
+  { title: 'We set it up for you', text: 'We load your rooms, beds and current tenants and connect M-Pesa to your paybill or till.' },
+  { title: 'Run the semester', text: 'Tenants pay as usual, balances update themselves and reminders go out by SMS.' },
+];
 
 export const UniStay: React.FC = () => {
   const pilotLink = whatsappLink(UNISTAY_PILOT_MESSAGE);
 
-  const steps = [
-    {
-      step: '01',
-      title: 'Short call or visit',
-      text: 'We look at how you run the hostel today: rooms, rent cycle, paybill, and who handles collections.',
-    },
-    {
-      step: '02',
-      title: 'We set it up for you',
-      text: 'We load your rooms, beds and current tenants, and connect M-Pesa to your own paybill or till.',
-    },
-    {
-      step: '03',
-      title: 'Run the semester',
-      text: 'Tenants pay as usual, balances update themselves, and reminders go out by SMS on schedule.',
-    },
-  ];
-
-  const faqs = [
-    {
-      q: 'Does the money pass through LogiCore?',
-      a: 'No. Rent goes straight to your own paybill or till number. UniStay only reads the payment confirmations to match them to tenants.',
-    },
-    {
-      q: 'What does the free pilot include?',
-      a: 'Full setup and use of UniStay for the January semester at no cost. If it does not save you time, you walk away and keep your data.',
-    },
-    {
-      q: 'Do my tenants need to install an app?',
-      a: 'No. Tenants pay by M-Pesa and get SMS reminders and receipts. Only you and the staff you choose log in.',
-    },
-  ];
-
   return (
-    <div className={styles.page}>
-      <Section padding="xl" background="gradient">
-        <div className={styles.hero}>
+    <div>
+      <PageHero
+        size="lg"
+        eyebrow={
+          <span className={styles.eyebrowInner}>
+            <span className={styles.dot} /> A LogiCore product · Free pilot for the January semester
+          </span>
+        }
+        title={
+          <>
+            Hostel management for <span className="text-gradient">Kenyan student hostels.</span>
+          </>
+        }
+        subtitle={`${UNISTAY_TAGLINE} UniStay tracks every bed, collects rent on your own M-Pesa paybill and sends SMS reminders, so you stop chasing balances.`}
+        actions={
+          <>
+            <Button href={pilotLink} size="lg" variant="cta" icon={<WhatsAppIcon />}>
+              Join the free pilot
+            </Button>
+            <Button href="/unistay#pricing" size="lg" variant="outlineLight">
+              See pricing
+            </Button>
+          </>
+        }
+        aside={<UniStayMock />}
+      />
+
+      {/* Problem */}
+      <Section padding="xl">
+        <div className={b.split}>
+          <Photo photo={PHOTOS.dorm} width={720} ratio="5 / 4" />
           <div>
-            <span className={styles.pill}>A LogiCore product</span>
-            <h1 className={styles.heroTitle}>UniStay: hostel management for Kenyan student hostels.</h1>
-            <p className={styles.heroSubtitle}>
-              {UNISTAY_TAGLINE} Track beds and tenants, collect rent through M-Pesa on your own paybill,
-              and let SMS reminders do the chasing.
-            </p>
-            <div className={styles.heroActions}>
-              <Button variant="cta" size="lg" href={pilotLink} icon={<Icon name="whatsapp" size="sm" />}>
-                Join the free January pilot
-              </Button>
-              <Button
-                variant="secondary"
-                size="lg"
-                className={styles.onDark}
-                onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                See pricing
-              </Button>
+            <SectionHeader
+              eyebrow="The problem"
+              title="Running a hostel on notebooks and M-Pesa messages is slow"
+              subtitle="Most private hostels track rent the same way. It works, until the semester starts and every student pays in the same week."
+            />
+            <ul className={styles.painList}>
+              {pains.map((pain) => (
+                <li key={pain}>
+                  <span className={styles.painMark} aria-hidden="true" />
+                  {pain}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      {/* Features */}
+      <Section padding="xl" background="gray" id="features">
+        <SectionHeader
+          align="center"
+          eyebrow="Features"
+          title="Everything a hostel owner chases, in one place"
+          subtitle="Built around beds and semesters, not generic property software."
+        />
+        <div className={b.featureGrid}>
+          {unistayFeatures.map(({ icon: FeatureIcon, title, description }) => (
+            <div key={title} className={b.featureCell}>
+              <span className={b.iconTile}>
+                <FeatureIcon size={20} strokeWidth={1.75} />
+              </span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* M-Pesa flow */}
+      <Section padding="xl">
+        <div className={b.split}>
+          <div>
+            <SectionHeader
+              eyebrow="How rent collection works"
+              title="Your paybill. Your money. Less admin."
+              subtitle="Money never passes through LogiCore. UniStay only reads the M-Pesa confirmation to update the right tenant."
+            />
+            <ol className={styles.flow}>
+              {flow.map(({ icon: FlowIcon, title, text }) => (
+                <li key={title} className={styles.flowItem}>
+                  <span className={b.iconTile}>
+                    <FlowIcon size={20} strokeWidth={1.75} />
+                  </span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className={styles.flowVisual}>
+            <Photo photo={PHOTOS.phonePay} width={720} ratio="4 / 5" />
+            <div className={styles.smsCard}>
+              <span className={styles.smsFrom}>SMS · Your hostel</span>
+              <p>We have received KES 18,000 for Room 2B, Bed 1. Your January semester balance is KES 0. Thank you.</p>
+              <span className={styles.smsNote}>Example receipt</span>
             </div>
           </div>
-          <Card padding="lg" shadow="lg">
-            <div className={styles.heroCard}>
-              <img src={unistayLogo} alt="UniStay" className={styles.productLogo} />
-              <ul className={styles.checkList}>
-                <li><Icon name="check" size="sm" color="var(--color-teal)" /> Built for private student hostels</li>
-                <li><Icon name="check" size="sm" color="var(--color-teal)" /> Per-bed, per-semester billing</li>
-                <li><Icon name="check" size="sm" color="var(--color-teal)" /> M-Pesa on your own paybill</li>
-                <li><Icon name="check" size="sm" color="var(--color-teal)" /> Free during the January semester pilot</li>
-              </ul>
+        </div>
+      </Section>
+
+      {/* Setup */}
+      <Section padding="lg" background="gray">
+        <SectionHeader eyebrow="Getting started" title="We do the setup. You keep running your hostel." />
+        <div className={b.steps} style={{ '--cols': 3 } as React.CSSProperties}>
+          {setup.map((step) => (
+            <div key={step.title} className={b.step}>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
             </div>
-          </Card>
-        </div>
-      </Section>
-
-      <Section padding="xl">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Everything a hostel owner chases, in one place</h2>
-          <p className={styles.sectionSubtitle}>
-            No more cross-checking M-Pesa messages against a notebook or a spreadsheet.
-          </p>
-        </div>
-        <div className={styles.featuresGrid}>
-          {unistayFeatures.map((feature) => (
-            <Card key={feature.title} padding="lg" shadow="md" hoverable>
-              <div className={styles.featureCard}>
-                <div className={styles.featureIcon}>
-                  <Icon name={feature.icon} size="lg" color="var(--color-blue)" />
-                </div>
-                <h3 className={styles.featureTitle}>{feature.title}</h3>
-                <p className={styles.featureText}>{feature.description}</p>
-              </div>
-            </Card>
           ))}
         </div>
       </Section>
 
-      <Section padding="xl" background="gray">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>How getting started works</h2>
-          <p className={styles.sectionSubtitle}>We do the setup. You keep running your hostel.</p>
-        </div>
-        <div className={styles.steps}>
-          {steps.map((item) => (
-            <Card key={item.step} padding="lg" shadow="sm" bordered>
-              <div className={styles.stepCard}>
-                <span className={styles.stepNumber}>{item.step}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
+      {/* Pricing */}
       <Section padding="xl" id="pricing">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Simple pricing by hostel size</h2>
-          <p className={styles.sectionSubtitle}>
-            Free for pilot hostels during the January semester. After that:
-          </p>
-        </div>
-        <div className={styles.pricingGrid}>
+        <SectionHeader
+          align="center"
+          eyebrow="Pricing"
+          title="Simple pricing by hostel size"
+          subtitle="Free for pilot hostels during the January semester. After that, one monthly price with everything included."
+        />
+        <div className={styles.pricing}>
           {unistayPlans.map((plan) => (
-            <Card key={plan.name} padding="lg" shadow="md" bordered>
-              <div className={styles.planCard}>
-                <h3 className={styles.planName}>{plan.name}</h3>
-                <p className={styles.planBeds}>{plan.beds}</p>
-                <p className={styles.planPrice}>
-                  {plan.price} <span>{plan.period}</span>
-                </p>
-              </div>
-            </Card>
+            <div key={plan.name} className={`${styles.plan} ${plan.highlight ? styles.planHighlight : ''}`}>
+              {plan.highlight && <span className={styles.planTag}>Most hostels</span>}
+              <h3 className={styles.planName}>{plan.name}</h3>
+              <p className={styles.planBeds}>{plan.beds}</p>
+              <p className={styles.planPrice}>
+                {plan.price}
+                <span>{plan.period}</span>
+              </p>
+              <ul className={`${b.checklist} ${styles.planList}`}>
+                {planIncludes.map((item) => (
+                  <li key={item}>
+                    <Check size={16} /> {item}
+                  </li>
+                ))}
+              </ul>
+              <Button
+                href={pilotLink}
+                variant={plan.highlight ? 'primary' : 'secondary'}
+                fullWidth
+                iconRight={<ArrowRight />}
+              >
+                Start with the free pilot
+              </Button>
+            </div>
           ))}
         </div>
-        <p className={styles.pricingNote}>{UNISTAY_SETUP_FEE} Waived for pilot hostels.</p>
+        <p className={styles.setupNote}>
+          {UNISTAY_SETUP_FEE} <strong>Waived for pilot hostels.</strong>
+        </p>
       </Section>
 
+      {/* FAQ */}
       <Section padding="xl" background="gray">
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>Questions owners ask</h2>
-        </div>
-        <div className={styles.faqList}>
-          {faqs.map((faq) => (
-            <Card key={faq.q} padding="lg" shadow="sm">
-              <h3 className={styles.faqQuestion}>{faq.q}</h3>
-              <p className={styles.faqAnswer}>{faq.a}</p>
-            </Card>
-          ))}
-        </div>
+        <SectionHeader align="center" eyebrow="FAQ" title="Questions hostel owners ask" />
+        <Faq items={unistayFaqs} />
       </Section>
 
-      <Section padding="xl" background="navy">
-        <div className={styles.cta}>
-          <h2 className={styles.ctaTitle}>Want UniStay for the January intake?</h2>
-          <p className={styles.ctaText}>
-            We are taking a small number of pilot hostels. Message us on WhatsApp or call
-            {' '}<a href="tel:+254790010567">+254 790 010567</a> to book a demo.
-          </p>
-          <Button variant="cta" size="lg" href={pilotLink} icon={<Icon name="whatsapp" size="sm" />}>
-            Book a demo on WhatsApp
-          </Button>
+      {/* Pilot CTA */}
+      <Section padding="xl" id="pilot">
+        <div className={styles.pilot}>
+          <div className={styles.pilotCopy}>
+            <img src={unistayLogo} alt="UniStay" className={styles.pilotLogo} width={176} height={48} />
+            <h2>Want UniStay for the January intake?</h2>
+            <p className={b.lead}>
+              We are taking a small number of pilot hostels. Setup is free, and if it does not save you time you walk
+              away and keep your data.
+            </p>
+            <ul className={b.checklist}>
+              <li>
+                <CheckCircle2 size={18} /> Short demo on a WhatsApp video call or in person
+              </li>
+              <li>
+                <CheckCircle2 size={18} /> We load your rooms and tenants for you
+              </li>
+              <li>
+                <CheckCircle2 size={18} /> No cost for the January semester
+              </li>
+            </ul>
+          </div>
+          <div className={styles.pilotCard}>
+            <h3>Book a demo</h3>
+            <p>Message us on WhatsApp with your hostel name and number of beds.</p>
+            <Button href={pilotLink} variant="cta" size="lg" fullWidth icon={<WhatsAppIcon />}>
+              Chat on WhatsApp
+            </Button>
+            <Button href={CONTACT.phoneHref} variant="secondary" size="lg" fullWidth icon={<Phone />}>
+              Call {CONTACT.phoneDisplay}
+            </Button>
+          </div>
         </div>
       </Section>
     </div>

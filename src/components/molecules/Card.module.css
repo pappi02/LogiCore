@@ -1,59 +1,24 @@
 .card {
-  background-color: var(--color-white);
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
   border-radius: var(--radius-lg);
-  transition: all var(--transition-default);
+  transition: transform var(--transition-slow), box-shadow var(--transition-slow), border-color var(--transition-slow);
 }
 
-.bordered {
-  border: 1px solid var(--color-gray-200);
-}
-
-/* Shadows */
-.shadow-sm {
-  box-shadow: var(--shadow-sm);
-}
-
-.shadow-md {
-  box-shadow: var(--shadow-md);
-}
-
-.shadow-lg {
-  box-shadow: var(--shadow-lg);
-}
-
-/* Padding */
-.padding-sm {
-  padding: var(--spacing-4);
-}
-
-.padding-md {
-  padding: var(--spacing-6);
-}
-
-.padding-lg {
-  padding: var(--spacing-8);
-}
-
-/* Hoverable */
 .hoverable:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-xl);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--slate-300);
 }
 
-.clickable {
-  cursor: pointer;
-}
+.bordered { border-color: var(--slate-200); }
+.clickable { cursor: pointer; }
 
-.clickable:active {
-  transform: translateY(-2px);
-}
+.shadow-sm { box-shadow: var(--shadow-xs); }
+.shadow-md { box-shadow: var(--shadow-sm); }
+.shadow-lg { box-shadow: var(--shadow-md); }
 
-@media (max-width: 640px) {
-  .padding-lg {
-    padding: var(--spacing-6);
-  }
-  
-  .hoverable:hover {
-    transform: translateY(-2px);
-  }
-}
+.padding-sm { padding: var(--spacing-4); }
+.padding-md { padding: var(--spacing-6); }
+.padding-lg { padding: clamp(24px, 3vw, 32px); }

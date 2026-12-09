@@ -46,8 +46,8 @@ export const Privacy: React.FC = () => {
               <span>Last reviewed: Jan 2, 2026</span>
             </div>
             <div className={styles.ctaRow}>
-              <Button variant="cta" size="md" href="mailto:privacy@logicore.tech" icon={<Icon name="mail" size="sm" />}>
-                Contact Privacy Team
+              <Button variant="cta" size="md" href="mailto:logicore.tech1@gmail.com" icon={<Icon name="mail" size="sm" />}>
+                Email us
               </Button>
               <Button variant="secondary" size="md" href="/terms">
                 View Terms & Conditions
@@ -59,7 +59,7 @@ export const Privacy: React.FC = () => {
               <Icon name="shield" size="xl" color="var(--color-blue)" />
               <h3>Our commitment</h3>
               <p className={styles.sectionText}>
-                Privacy is part of our product requirements. We align to industry standards and continuously improve our controls.
+                We collect only what we need to run our services, and we keep it secure.
               </p>
               <div className={styles.badges}>
                 <span className={styles.badge}>Encryption</span>
@@ -110,7 +110,7 @@ export const Privacy: React.FC = () => {
         <div className={styles.section}>
           <h2 className={styles.sectionTitle}>Your privacy rights</h2>
           <p className={styles.sectionText}>
-            Depending on your location, you may have rights under GDPR, CCPA/CPRA, or other privacy frameworks. We honor
+            Under Kenya's Data Protection Act, 2019 and other applicable laws you have rights over your personal data. We honour
             verified requests as required by law.
           </p>
           <div className={styles.list}>
@@ -130,11 +130,11 @@ export const Privacy: React.FC = () => {
         <div className={styles.section}>
           <h2 className={styles.sectionTitle} style={{ color: 'var(--color-white)' }}>Questions or requests</h2>
           <p className={styles.sectionText} style={{ color: 'var(--color-gray-200)' }}>
-            Email privacy@logicore.tech to submit access, correction, or deletion requests. For security disclosures,
-            reach security@logicore.tech.
+            Email logicore.tech1@gmail.com to submit access, correction or deletion requests, or to report a security
+            issue.
           </p>
           <div className={styles.ctaRow}>
-            <Button variant="cta" size="md" href="mailto:privacy@logicore.tech" icon={<Icon name="mail" size="sm" />}>
+            <Button variant="cta" size="md" href="mailto:logicore.tech1@gmail.com" icon={<Icon name="mail" size="sm" />}>
               Submit a request
             </Button>
             <Link to="/terms" className="link">Read Terms & Conditions</Link>

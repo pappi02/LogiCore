@@ -16,18 +16,13 @@ export const Section: React.FC<SectionProps> = ({
   className = '',
   id,
 }) => {
-  const classNames = [
-    styles.section,
-    styles[`bg-${background}`],
-    styles[`padding-${padding}`],
-    className,
-  ]
+  const classNames = [styles.section, styles[`bg-${background}`], styles[`padding-${padding}`], className]
     .filter(Boolean)
     .join(' ');
 
   return (
     <section id={id} className={classNames}>
-      <div className={styles.container}>{children}</div>
+      <div className="container">{children}</div>
     </section>
   );
 };
