@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { Button } from '../atoms/Button';
-import logoMark from '../../assets/logos/logicore-mark.png';
+import { LogoMark } from '../atoms/LogoMark';
 import styles from './Header.module.css';
 
 const navItems = [
@@ -45,7 +45,7 @@ export const Header: React.FC = () => {
     <header className={`${styles.header} ${solid ? styles.solid : ''} ${open ? styles.opened : ''}`}>
       <div className={`container ${styles.bar}`}>
         <Link to="/" className={styles.brand} aria-label="LogiCore Technologies home">
-          <img src={logoMark} alt="" className={styles.mark} width={26} height={26} />
+          <LogoMark className={styles.mark} />
           <span className={styles.wordmark}>
             LogiCore <span>Technologies</span>
           </span>

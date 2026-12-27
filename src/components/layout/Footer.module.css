@@ -47,7 +47,7 @@
 }
 
 .brand:hover { color: var(--white); }
-.brand img { width: 24px; height: 24px; object-fit: contain; }
+.brand svg { flex: none; }
 
 .about { max-width: 280px; line-height: 1.55; }
 
