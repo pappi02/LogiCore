@@ -73,7 +73,7 @@ export const Services: React.FC = () => (
     <PageHero
       eyebrow={<span style={{ paddingLeft: 6 }}>Custom systems</span>}
       title="Web systems built around how your business actually runs."
-      subtitle="We design and build websites, payment flows and internal tools for Kenyan businesses, with M-Pesa, SMS and WhatsApp built in from day one."
+      subtitle="We design and build websites, payment flows and internal tools for businesses, with M-Pesa, SMS and WhatsApp built in from day one."
       actions={
         <>
           <Button href={whatsappLink(GENERAL_MESSAGE)} size="lg" variant="cta" icon={<WhatsAppIcon />}>

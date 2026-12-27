@@ -2,9 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Button } from '../atoms/Button';
+import { LogoMark } from '../atoms/LogoMark';
 import { WhatsAppIcon } from '../atoms/WhatsAppIcon';
 import { CONTACT, GENERAL_MESSAGE, PHOTOS, whatsappLink } from '../../data/site';
-import logoMark from '../../assets/logos/logicore-mark.png';
 import styles from './Footer.module.css';
 
 const columns = [
@@ -51,10 +51,10 @@ export const Footer: React.FC = () => {
         <div className={styles.grid}>
           <div className={styles.brandCol}>
             <Link to="/" className={styles.brand}>
-              <img src={logoMark} alt="" width={24} height={24} />
+              <LogoMark size={26} />
               <span>LogiCore Technologies</span>
             </Link>
-            <p className={styles.about}>Business software for Kenya, with M-Pesa, SMS and WhatsApp built in.</p>
+            <p className={styles.about}>Business software from Nairobi, with M-Pesa, SMS and WhatsApp built in.</p>
             <span className={styles.status}>
               <i aria-hidden="true" /> Taking pilot hostels for January
             </span>

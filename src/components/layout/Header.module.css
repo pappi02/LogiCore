@@ -31,7 +31,8 @@
 
 .brand:hover { color: inherit; }
 
-.mark { width: 26px; height: 26px; object-fit: contain; }
+.mark { flex: none; }
+.solid .mark { --mark-accent: #0a8fdc; }
 
 .wordmark {
   font-family: var(--font-display);

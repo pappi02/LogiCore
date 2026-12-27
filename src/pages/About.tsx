@@ -37,8 +37,8 @@ export const About: React.FC = () => (
   <div>
     <PageHero
       eyebrow={<span style={{ paddingLeft: 6 }}>About LogiCore</span>}
-      title="A Nairobi software studio building systems Kenyan businesses run on."
-      subtitle="LogiCore Technologies designs, builds and sells business software for Kenya. We make UniStay, and we build custom systems for businesses that need something of their own."
+      title="A Nairobi software studio building systems businesses run on."
+      subtitle="LogiCore Technologies designs, builds and sells business software. We make UniStay, and we build custom systems for businesses that need something of their own."
     />
 
     <Section padding="xl">
@@ -93,7 +93,7 @@ export const About: React.FC = () => (
       <div className={styles.mission}>
         <span className="eyebrow">Mission</span>
         <p className={styles.missionText}>
-          To make reliable, affordable software the normal way small Kenyan businesses run, starting with student
+          To make reliable, affordable software the normal way small businesses run, starting with student
           hostels.
         </p>
         <div className={styles.missionActions}>

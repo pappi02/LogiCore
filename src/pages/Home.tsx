@@ -60,7 +60,7 @@ const process = [
 const principles = [
   {
     icon: MapPin,
-    title: 'Built in Nairobi, for Kenya',
+    title: 'Built in Nairobi, for businesses',
     text: 'M-Pesa, SMS, WhatsApp and KRA reporting are where we start, not add-ons.',
   },
   {
@@ -94,7 +94,7 @@ export const Home: React.FC = () => {
         }
         title={
           <>
-            Software that runs <span className="text-gradient">Kenyan businesses.</span>
+            Software that runs <span className="text-gradient">your business.</span>
           </>
         }
         subtitle="LogiCore Technologies builds business systems with M-Pesa, SMS and WhatsApp built in. Our product, UniStay, helps private student hostels fill beds and collect rent without spreadsheets."
@@ -213,7 +213,7 @@ export const Home: React.FC = () => {
             <SectionHeader
               eyebrow="Custom systems"
               title="Need something built for your business?"
-              subtitle="Beyond UniStay, we design and build web systems for Kenyan businesses. Every project is scoped and quoted up front."
+              subtitle="Beyond UniStay, we design and build web systems for businesses. Every project is scoped and quoted up front."
             />
             <div className={styles.serviceList}>
               {services.map(({ icon: ServiceIcon, title, text }) => (

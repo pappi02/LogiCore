@@ -1,12 +1,1 @@
-<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
-  <defs>
-    <linearGradient id="coreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0066FF;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#00D4FF;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  <circle cx="100" cy="100" r="95" stroke="url(#coreGradient)" stroke-width="3" opacity="0.3"/>
-  <circle cx="100" cy="100" r="75" stroke="url(#coreGradient)" stroke-width="2.5" opacity="0.5"/>
-  <circle cx="100" cy="100" r="55" fill="url(#coreGradient)"/>
-  <rect x="75" y="75" width="50" height="50" fill="white" rx="4"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#071a3d"/><g transform="translate(100 100) scale(.8) translate(-98 -100)"><g fill="none" stroke="#ffffff" stroke-width="15" stroke-linejoin="miter"><path d="M100.00 20.00 L30.72 60.00 L30.72 140.00 L100.00 180.00 L169.28 140.00 L169.28 104.00"/><path d="M127.71 36.00 L58.43 76.00 L58.43 124.00 L100.00 148.00 L141.57 124.00"/></g><circle cx="127.71" cy="36.00" r="12.90" fill="#ffffff"/><path d="M100.00 100.00 L169.28 60.00" stroke="#35d0ff" stroke-width="15"/><circle cx="100" cy="100" r="12.90" fill="#35d0ff"/><circle cx="169.28" cy="60.00" r="12.90" fill="#35d0ff"/></g></svg>
